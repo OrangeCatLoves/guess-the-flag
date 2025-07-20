@@ -33,6 +33,7 @@ export default function Play() {
   const [rehydrated, setRehydrated]  = useState(false)
   const [wrongGuess, setWrongGuess] = useState(false);
   const [oppNotified, setOppNotified] = useState(false);
+  const [correctGuess, setCorrectGuess] = useState(false);
 
   // fetch session & initial timer
   useEffect(() => {
@@ -139,6 +140,9 @@ export default function Play() {
       if (socketId === socket.id) {
         setTotalScore(totalScore);
         setSubmitted(true);
+        // show green correct popup
+        setCorrectGuess(true);
+        setTimeout(() => setCorrectGuess(false), 2000);
       }
     };
     const onOver  = data => navigate('/results', { state:data });
@@ -198,6 +202,10 @@ export default function Play() {
             Oh No! Your opponent guessed correctly!
           </div>
         )}
+
+        {/* Correct guess (green) */}
+        {correctGuess && 
+        <div className="alert correct-answer">Correct! Well done!</div>}
 
         <h2 className="play-heading">Flag #{round}</h2>
 
