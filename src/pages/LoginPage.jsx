@@ -90,7 +90,7 @@ export default function LoginPage() {
 
   return (
     <div style={{ maxWidth: 400, margin: '5rem auto', textAlign: 'center' }}>
-      <h2>Account</h2>
+      <h2>Login Page</h2>
       <div style={{ marginBottom: '1rem' }}>
         {['login','register','change'].map(m => (
           <button

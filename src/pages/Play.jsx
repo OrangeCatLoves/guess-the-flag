@@ -32,6 +32,7 @@ export default function Play() {
   const [submitted,  setSubmitted]   = useState(false)
   const [rehydrated, setRehydrated]  = useState(false)
   const [wrongGuess, setWrongGuess] = useState(false);
+  const [oppNotified, setOppNotified] = useState(false);
 
   // fetch session & initial timer
   useEffect(() => {
@@ -120,6 +121,17 @@ export default function Play() {
     return () => { socket.off('incorrect-guess', onIncorrect); };
   }, [socket]);
 
+  // listen for opponent-correct notification
+  useEffect(() => {
+    if (!socket) return;
+    const onOppCorrect = () => {
+      setOppNotified(true);
+      setTimeout(() => setOppNotified(false), 2000);
+    };
+    socket.on('opponent-correct', onOppCorrect);
+    return () => { socket.off('opponent-correct', onOppCorrect); };
+  }, [socket]);
+
   // handle score updates & mark correct submission
   useEffect(() => {
     if (!socket) return;
@@ -168,14 +180,22 @@ export default function Play() {
   }
 
   const flag = session.flags[round - 1]
-  
+
   return (
     <div className="app-container">
       <div className="content-card play-card" style={{ position: 'relative' }}>
 
+        {/* incorrect guess alert */}
         {wrongGuess && (
           <div className="alert incorrect">
             Incorrect Guess. Try Again!
+          </div>
+        )}
+
+        {/* opponent correct alert */}
+        {oppNotified && (
+          <div className="alert opponent-correct">
+            Oh No! Your opponent guessed correctly!
           </div>
         )}
 
