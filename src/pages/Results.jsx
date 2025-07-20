@@ -17,28 +17,29 @@ export default function Results() {
                                   "It's a Tie!"
 
   return (
-    <div className="app-container" style={{ textAlign:'center', padding:24 }}>
-      <h1 style={{ color:'#fff', marginBottom:16 }}>Game Over</h1>
-      <p style={{ color:'#fff', fontSize:18 }}>
-        <strong>You:</strong>     {you.score.toFixed(0)}
-      </p>
-      <p style={{ color:'#fff', fontSize:18 }}>
-        <strong>Opponent:</strong> {opponent.score.toFixed(0)}
-      </p>
-      <h2 style={{ color:'#fff', margin:'24px 0' }}>{resultText}</h2>
-      <button
-        onClick={()=>nav('/home')}
-        style={{
-          padding:'0.75rem 1.5rem',
-          background:'#28a745',
-          color:'#fff',
-          border:'none',
-          borderRadius:8,
-          cursor:'pointer'
-        }}
-      >
-        Back to Home
-      </button>
+    <div className="app-container">
+      <div className="content-card results-card">
+
+        {/* Title */}
+        <h1 className="results-title">Game Over</h1>
+
+        {/* Scores */}
+        <div className="results-scores">
+          <p><strong>You:</strong>     {you.score.toFixed(0)}</p>
+          <p><strong>Opponent:</strong> {opponent.score.toFixed(0)}</p>
+        </div>
+
+        {/* Outcome */}
+        <h2 className="results-outcome">{resultText}</h2>
+
+        {/* Back button */}
+        <button
+          className="btn btn-back"
+          onClick={() => nav('/home')}
+        >
+          Back to Home
+        </button>
+      </div>
     </div>
   )
 }

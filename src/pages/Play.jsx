@@ -168,70 +168,68 @@ export default function Play() {
   }
 
   const flag = session.flags[round - 1]
+  
   return (
-    <div className="app-container" style={{ position:'relative' }}>
-      {wrongGuess && (
-        <div style={{
-          position:'absolute', top:16, left:'50%', transform:'translateX(-50%)',
-          background:'#dc3545', color:'#fff', padding:'0.75rem 1.25rem', borderRadius:4
-        }}>
-          Incorrect Guess. Try Again!
+    <div className="app-container">
+      <div className="content-card play-card" style={{ position: 'relative' }}>
+
+        {wrongGuess && (
+          <div className="alert incorrect">
+            Incorrect Guess. Try Again!
+          </div>
+        )}
+
+        <h2 className="play-heading">Flag #{round}</h2>
+
+        <div className="flag-wrapper">
+          <img
+            src={`${API}${flag.imagePath}`}
+            alt={`Flag ${round}`}
+            className="play-flag"
+          />
         </div>
-      )}
-      <h2 style={{ color:'#fff', marginBottom:'.5rem' }}>Flag #{round}</h2>
-      <div style={{ textAlign:'center', margin:'1rem 0' }}>
-        <img
-          src={`${API}${flag.imagePath}`}
-          alt="Flag"
-          style={{ maxWidth:'80%', maxHeight:'50vh', border:'4px solid #fff', borderRadius:8 }}
-        />
-      </div>
-      <div style={{ color:'#fff', fontSize:18, marginBottom:'1rem' }}>
-        Time Remaining: {timeLeft}s
-      </div>
-      <button
-        onClick={handleUseHint}
-        disabled={usedHints.length >= 3 || submitted}
-        style={{
-          margin:'1rem 0',
-          padding:'0.5rem 1rem',
-          background: usedHints.length < 3 ? '#007bff' : '#555',
-          color:'#fff', border:'none', borderRadius:4,
-          cursor: usedHints.length < 3 ? 'pointer' : 'not-allowed'
-        }}
-      >
-        Use Hint ({usedHints.length}/3)
-      </button>
-      <div style={{ color:'#fff', marginBottom:'1.5rem' }}>
-        {usedHints.map((h,i) => (
-          <p key={i} style={{ margin:'4px 0' }}>{h}</p>
-        ))}
-      </div>
-      <div style={{ display:'flex', gap:8, justifyContent:'center', marginBottom:'2rem' }}>
-        <input
-          type="text"
-          value={guess}
-          disabled={submitted}
-          onChange={e => setGuess(e.target.value)}
-          placeholder="Enter your guess"
-          maxLength={60}
-          style={{ padding:8, fontSize:16, width:300, boxSizing:'border-box' }}
-        />
+
+        <p className="play-timer">
+          Time Remaining: {timeLeft}s
+        </p>
+
         <button
-          onClick={handleSubmit}
-          disabled={submitted}
-          style={{
-            padding:'0.5rem 1rem',
-            background: submitted ? '#555' : '#28a745',
-            color:'#fff', border:'none', borderRadius:4,
-            cursor: submitted ? 'not-allowed' : 'pointer'
-          }}
+          className="btn hint-btn"
+          disabled={usedHints.length >= 3 || submitted}
+          onClick={handleUseHint}
         >
-          {submitted ? 'Submitted' : 'Submit'}
+          Use Hint ({usedHints.length}/3)
         </button>
-      </div>
-      <div style={{ color:'#fff' }}>
-        Your total so far: {Math.round(totalScore)}
+
+        <div className="hints-list">
+          {usedHints.map((h, i) => (
+            <p key={i} className="hint-text">{h}</p>
+          ))}
+        </div>
+
+        <div className="play-input-group">
+          <input
+            type="text"
+            value={guess}
+            disabled={submitted}
+            onChange={e => setGuess(e.target.value)}
+            placeholder="Enter your guess"
+            maxLength={60}
+            className="guess-input"
+          />
+          <button
+            className="btn submit-btn"
+            disabled={submitted}
+            onClick={handleSubmit}
+          >
+            {submitted ? 'Submitted' : 'Submit'}
+          </button>
+        </div>
+
+        <p className="total-score">
+          Your total so far: {Math.round(totalScore)}
+        </p>
+
       </div>
     </div>
   )

@@ -58,40 +58,32 @@ export default function Home() {
   
   return (
     <div className="app-container">
-      <div style={contentStyle}>
-        <h2 style={{ color:'#fff', marginBottom:'1rem' }}>
-          Welcome, {displayName}!
-        </h2>
-        {/* Title + placeholder icon */}
-        <h1 style={{ fontSize: '3rem', color: '#fff', marginBottom: '2rem' }}>
-          <span role="img" aria-label="flag">🚩</span>{' '}
-          GuessTheFlag
-        </h1>
-
-        {/* Show live online count */}
-        <p style={{ color: '#fff', marginBottom: '2rem', fontSize: '1.25rem' }}>
-          Online Users: {onlineCount}
-        </p>
-
-        {/* Buttons */}
-        <div style={{ display: 'flex', gap: '1rem', marginBottom: '2rem' }}>
-          <button
-            onClick={() => navigate('/play?mode=solo')}
-            style={buttonStyle}
-          >
-            <span role="img" aria-label="solo">👤</span> Solo
-          </button>
-          <button
-            onClick={() => {
-              setSelectedOpponent(null)
-              setShowModal(true)
-            }}
-            style={buttonStyle}
-          >
-            <span role="img" aria-label="duel">👥</span> Duel
-          </button>
+      <div className="content-card">
+        {/* --- CENTERED HEADER BLOCK --- */}
+        <div className="header-block">
+          <h2>Welcome, {displayName}!</h2>
+          <h1>
+            <span role="img" aria-label="flag">🚩</span>{' '}
+            GuessTheFlag
+          </h1>
+          <p className="online-count">Online Users: {onlineCount}</p>
+          <div className="button-group">
+            <button
+              className="btn btn-solo"
+              onClick={() => navigate('/play?mode=solo')}
+            >
+              <span role="img" aria-label="solo">👤</span> Solo
+            </button>
+            <button
+              className="btn btn-duel"
+              onClick={() => { setSelectedOpponent(null); setShowModal(true) }}
+            >
+              <span role="img" aria-label="duel">👥</span> Duel
+            </button>
+          </div>
         </div>
 
+        {/* --- MODALS --- */}
         {showModal && (
           <DuelModal
             users={onlineUsersList.filter(u => u.socketId !== socket.id)}
@@ -100,9 +92,9 @@ export default function Home() {
             onSend={() => {
               socket.emit('invite', {
                 toSocketId: selectedOpponent,
-                from:     { userId: user.userId, username: user.username }
-              })
-              setShowModal(false)
+                from:       { userId: user.userId, username: user.username }
+              });
+              setShowModal(false);
             }}
             onClose={() => setShowModal(false)}
           />
@@ -113,46 +105,33 @@ export default function Home() {
             onAccept={() => {
               socket.emit('accept-invite', {
                 inviterSocketId: invitation.socketId
-              })
+              });
               setInvitation(null);
             }}
             onReject={() => setInvitation(null)}
           />
         )}
 
-        {/* Description */}
-        <div style={{ maxWidth: '600px', color: '#fff', lineHeight: 1.6 }}>
-          <p><strong>Solo:</strong> You’re on your own—guess as many flags as you can within a time limit.</p>
-          <p><strong>Duel:</strong> Challenge a friend! Pick an opponent and battle head-to-head: 90 seconds, up to 3 hints, and see who scores higher.</p>
-          <p><em>The faster</em> you answer, the more points you earn. <em>The fewer hints</em> you use, the more bonus points you keep.</p>
-          <p>Track your standing on the weekly leaderboard—become the next <strong>FlagMaster</strong>!</p>
+        {/* --- DESCRIPTION (left‑aligned) --- */}
+        <div style={{ maxWidth: '600px', margin: '0 auto' }}>
+          <p>
+            <strong>Solo:</strong> You’re on your own—guess as many flags as you
+            can within a time limit.
+          </p>
+          <p>
+            <strong>Duel:</strong> Challenge a friend! Pick an opponent and battle
+            head-to-head: 90 seconds, up to 3 hints, and see who scores higher.
+          </p>
+          <p>
+            <em>The faster</em> you answer, the more points you earn.{' '}
+            <em>The fewer hints</em> you use, the more bonus points you keep.
+          </p>
+          <p>
+            Track your standing on the weekly leaderboard—become the next{' '}
+            <strong>FlagMaster</strong>!
+          </p>
         </div>
       </div>
     </div>
   )
-}
-
-// shared button style
-const buttonStyle = {
-  backgroundColor: '#28a745',
-  color: '#fff',
-  border: 'none',
-  borderRadius: '0.5rem',
-  padding: '0.75rem 1.5rem',
-  fontSize: '1.25rem',
-  cursor: 'pointer',
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: '0.5rem',
-  transition: 'background-color 0.2s',
-}
-
-// overlay behind all content to improve contrast
-const contentStyle = {
-  backgroundColor: 'rgba(0, 0, 0, 0.4)',  // dark with 40% opacity
-  padding: '2rem',
-  borderRadius: '1rem',
-  width: '100%',
-  maxWidth: '800px',
-  boxSizing: 'border-box',
 }
