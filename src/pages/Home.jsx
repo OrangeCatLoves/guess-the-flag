@@ -58,73 +58,75 @@ export default function Home() {
   
   return (
     <div className="app-container">
-      <h2 style={{ color:'#fff', marginBottom:'1rem' }}>
-        Welcome, {displayName}!
-      </h2>
-      {/* Title + placeholder icon */}
-      <h1 style={{ fontSize: '3rem', color: '#fff', marginBottom: '2rem' }}>
-        <span role="img" aria-label="flag">🚩</span>{' '}
-        GuessTheFlag
-      </h1>
+      <div style={contentStyle}>
+        <h2 style={{ color:'#fff', marginBottom:'1rem' }}>
+          Welcome, {displayName}!
+        </h2>
+        {/* Title + placeholder icon */}
+        <h1 style={{ fontSize: '3rem', color: '#fff', marginBottom: '2rem' }}>
+          <span role="img" aria-label="flag">🚩</span>{' '}
+          GuessTheFlag
+        </h1>
 
-      {/* Show live online count */}
-      <p style={{ color: '#fff', marginBottom: '2rem', fontSize: '1.25rem' }}>
-        Online Users: {onlineCount}
-      </p>
+        {/* Show live online count */}
+        <p style={{ color: '#fff', marginBottom: '2rem', fontSize: '1.25rem' }}>
+          Online Users: {onlineCount}
+        </p>
 
-      {/* Buttons */}
-      <div style={{ display: 'flex', gap: '1rem', marginBottom: '2rem' }}>
-        <button
-          onClick={() => navigate('/play?mode=solo')}
-          style={buttonStyle}
-        >
-          <span role="img" aria-label="solo">👤</span> Solo
-        </button>
-        <button
-          onClick={() => {
-            setSelectedOpponent(null)
-            setShowModal(true)
-          }}
-          style={buttonStyle}
-        >
-          <span role="img" aria-label="duel">👥</span> Duel
-        </button>
-      </div>
+        {/* Buttons */}
+        <div style={{ display: 'flex', gap: '1rem', marginBottom: '2rem' }}>
+          <button
+            onClick={() => navigate('/play?mode=solo')}
+            style={buttonStyle}
+          >
+            <span role="img" aria-label="solo">👤</span> Solo
+          </button>
+          <button
+            onClick={() => {
+              setSelectedOpponent(null)
+              setShowModal(true)
+            }}
+            style={buttonStyle}
+          >
+            <span role="img" aria-label="duel">👥</span> Duel
+          </button>
+        </div>
 
-      {showModal && (
-        <DuelModal
-          users={onlineUsersList.filter(u => u.socketId !== socket.id)}
-          selectedId={selectedOpponent}
-          onSelect={setSelectedOpponent}
-          onSend={() => {
-            socket.emit('invite', {
-              toSocketId: selectedOpponent,
-              from:     { userId: user.userId, username: user.username }
-            })
-            setShowModal(false)
-          }}
-          onClose={() => setShowModal(false)}
-        />
-      )}
-      {invitation && (
-        <InviteModal
-          invitation={invitation}
-          onAccept={() => {
-            socket.emit('accept-invite', {
-              inviterSocketId: invitation.socketId
-            })
-            setInvitation(null);
-          }}
-          onReject={() => setInvitation(null)}
-        />
-      )}
+        {showModal && (
+          <DuelModal
+            users={onlineUsersList.filter(u => u.socketId !== socket.id)}
+            selectedId={selectedOpponent}
+            onSelect={setSelectedOpponent}
+            onSend={() => {
+              socket.emit('invite', {
+                toSocketId: selectedOpponent,
+                from:     { userId: user.userId, username: user.username }
+              })
+              setShowModal(false)
+            }}
+            onClose={() => setShowModal(false)}
+          />
+        )}
+        {invitation && (
+          <InviteModal
+            invitation={invitation}
+            onAccept={() => {
+              socket.emit('accept-invite', {
+                inviterSocketId: invitation.socketId
+              })
+              setInvitation(null);
+            }}
+            onReject={() => setInvitation(null)}
+          />
+        )}
 
-      {/* Description */}
-      <div style={{ maxWidth: '600px', color: '#fff', lineHeight: 1.6 }}>
-        <p><strong>Solo:</strong> You’re on your own—guess as many flags as you can within a time limit.</p>
-        <p><strong>Duel:</strong> Challenge a friend! Pick an opponent and battle head-to-head: 90 seconds, up to 3 hints, and see who scores higher.</p>
-        <p><em>The faster</em> you answer, the more points you earn. <em>The fewer hints</em> you use, the more bonus points you keep.</p>
-        <p>Track your standing on the weekly leaderboard—become the next <strong>FlagMaster</strong>!</p>
+        {/* Description */}
+        <div style={{ maxWidth: '600px', color: '#fff', lineHeight: 1.6 }}>
+          <p><strong>Solo:</strong> You’re on your own—guess as many flags as you can within a time limit.</p>
+          <p><strong>Duel:</strong> Challenge a friend! Pick an opponent and battle head-to-head: 90 seconds, up to 3 hints, and see who scores higher.</p>
+          <p><em>The faster</em> you answer, the more points you earn. <em>The fewer hints</em> you use, the more bonus points you keep.</p>
+          <p>Track your standing on the weekly leaderboard—become the next <strong>FlagMaster</strong>!</p>
+        </div>
       </div>
     </div>
   )
@@ -143,4 +145,14 @@ const buttonStyle = {
   alignItems: 'center',
   gap: '0.5rem',
   transition: 'background-color 0.2s',
+}
+
+// overlay behind all content to improve contrast
+const contentStyle = {
+  backgroundColor: 'rgba(0, 0, 0, 0.4)',  // dark with 40% opacity
+  padding: '2rem',
+  borderRadius: '1rem',
+  width: '100%',
+  maxWidth: '800px',
+  boxSizing: 'border-box',
 }

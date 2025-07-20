@@ -31,6 +31,7 @@ export default function Play() {
   const [totalScore, setTotalScore]  = useState(0)
   const [submitted,  setSubmitted]   = useState(false)
   const [rehydrated, setRehydrated]  = useState(false)
+  const [wrongGuess, setWrongGuess] = useState(false);
 
   // fetch session & initial timer
   useEffect(() => {
@@ -108,22 +109,43 @@ export default function Play() {
     return () => { socket.off('hint-selected', onHint) }
   }, [socket])
 
+  // listen for incorrect-guess
+  useEffect(() => {
+    if (!socket) return;
+    const onIncorrect = () => {
+      setWrongGuess(true);
+      setTimeout(() => setWrongGuess(false), 2000);
+    };
+    socket.on('incorrect-guess', onIncorrect);
+    return () => { socket.off('incorrect-guess', onIncorrect); };
+  }, [socket]);
+
+  // handle score updates & mark correct submission
+  useEffect(() => {
+    if (!socket) return;
+    const onScore = ({ socketId, totalScore }) => {
+      if (socketId === socket.id) {
+        setTotalScore(totalScore);
+        setSubmitted(true);
+      }
+    };
+    const onOver  = data => navigate('/results', { state:data });
+    socket.on('score-update', onScore);
+    socket.on('game-over',    onOver);
+    return () => {
+      socket.off('score-update', onScore);
+      socket.off('game-over',    onOver);
+    };
+  }, [socket, navigate]);
+
   // submit guess (now includes round)
   const handleSubmit = () => {
-    if (submitted) return
-    if (!guess.trim()) {
-      alert('Please enter a guess!')
-      return
-    }
+    if (!guess.trim()) return alert('Please enter a guess!');
     socket.emit('submit-guess', {
-      sessionId,
-      round,
-      guess,
+      sessionId, round, guess,
       hintsUsed: usedHints.length,
-      timeLeft,
-      clientId
-    })
-    setSubmitted(true)
+      timeLeft, clientId
+    });
   }
 
   // listen for score updates & game over
@@ -147,7 +169,15 @@ export default function Play() {
 
   const flag = session.flags[round - 1]
   return (
-    <div className="app-container" style={{ justifyContent:'flex-start', paddingTop:'2rem' }}>
+    <div className="app-container" style={{ position:'relative' }}>
+      {wrongGuess && (
+        <div style={{
+          position:'absolute', top:16, left:'50%', transform:'translateX(-50%)',
+          background:'#dc3545', color:'#fff', padding:'0.75rem 1.25rem', borderRadius:4
+        }}>
+          Incorrect Guess. Try Again!
+        </div>
+      )}
       <h2 style={{ color:'#fff', marginBottom:'.5rem' }}>Flag #{round}</h2>
       <div style={{ textAlign:'center', margin:'1rem 0' }}>
         <img
