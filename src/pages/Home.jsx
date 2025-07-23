@@ -70,7 +70,7 @@ export default function Home() {
           <div className="button-group">
             <button
               className="btn btn-solo"
-              onClick={() => navigate('/play?mode=solo')}
+              onClick={() => navigate('/solo')}
             >
               <span role="img" aria-label="solo">👤</span> Solo
             </button>
