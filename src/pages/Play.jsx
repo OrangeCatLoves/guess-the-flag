@@ -34,6 +34,7 @@ export default function Play() {
   const [wrongGuess, setWrongGuess] = useState(false);
   const [oppNotified, setOppNotified] = useState(false);
   const [correctGuess, setCorrectGuess] = useState(false);
+  const [oppLeft, setOppLeft] = useState(false)
 
   // fetch session & initial timer
   useEffect(() => {
@@ -154,6 +155,17 @@ export default function Play() {
     };
   }, [socket, navigate]);
 
+  // listen for opponent-left
+  useEffect(() => {
+    if (!socket) return
+    const onLeft = () => {
+      setOppLeft(true)
+      setTimeout(() => navigate('/home'), 2000)
+    }
+    socket.on('opponent-left', onLeft)
+    return () => { socket.off('opponent-left', onLeft) }
+  }, [socket, navigate])
+
   // submit guess (now includes round)
   const handleSubmit = () => {
     if (!guess.trim()) return alert('Please enter a guess!');
@@ -207,6 +219,8 @@ export default function Play() {
         {correctGuess && 
         <div className="alert correct-answer">Correct! Well done!</div>}
 
+        {oppLeft && <div className="alert opponent-left">Your opponent has left the duel. Returning to home.</div>}
+        
         <h2 className="play-heading">Flag #{round}</h2>
 
         <div className="flag-wrapper">

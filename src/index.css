@@ -209,6 +209,10 @@ body {
   background: #28a745;
 }
 
+.alert.opponent-left { 
+  background: #dc3545;
+}
+
 /* Slide-down keyframes */
 @keyframes slideDown {
   to {
