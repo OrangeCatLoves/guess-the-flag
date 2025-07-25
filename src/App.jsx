@@ -5,6 +5,7 @@ import LoginPage from './pages/LoginPage'
 import Results from './pages/Results'
 import SoloPlay from './pages/SoloPlay'
 import SoloResults from './pages/SoloResults'
+import Leaderboard from './pages/Leaderboard'
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
       <Route path="/results" element={<Results />} />
       <Route path="/solo" element={<SoloPlay />} />
       <Route path="/solo-results" element={<SoloResults />} />
+      <Route path="/leaderboard" element={<Leaderboard />} />
     </Routes>
   )
 }

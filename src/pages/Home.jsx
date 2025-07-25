@@ -68,6 +68,9 @@ export default function Home() {
           </h1>
           <p className="online-count">Online Users: {onlineCount}</p>
           <div className="button-group">
+            <button className="btn btn-leaderboard" onClick={()=>navigate('/leaderboard')}>
+              🏆 Leaderboard
+            </button>
             <button
               className="btn btn-solo"
               onClick={() => navigate('/solo')}
