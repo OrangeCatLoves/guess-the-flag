@@ -2,7 +2,7 @@ import React, { useState, useEffect }   from 'react'
 import { useNavigate, useLocation }     from 'react-router-dom'
 import axios                            from 'axios'
 import { useSocket }                    from '../contexts/SocketContext'
-
+import { useUser }                      from '../contexts/UserContext'
 // generate a stable client ID
 function getClientId() {
   let cid = localStorage.getItem('gtfClientId')
@@ -18,7 +18,7 @@ export default function Play() {
   const sessionId     = new URLSearchParams(useLocation().search).get('session')
   const API           = import.meta.env.VITE_API_URL
   const ROUND_DURATION = 25 // seconds
-
+  const { user }      = useUser()
   const { socket }    = useSocket()
   const [clientId]    = useState(getClientId)
 
@@ -190,6 +190,16 @@ export default function Play() {
       socket.off('game-over',    onOver)
     }
   }, [socket, navigate])
+
+  // re-register on play page load so server knows who this socket is
+  useEffect(() => {
+    if (!socket || !user.username) return
+    socket.emit('register', {
+      userId:   user.userId,
+      username: user.username,
+      guest:    user.guest
+    })
+  }, [socket, user.userId, user.username, user.guest])
 
   if (!session || !session.flags || !session.flags[round - 1]) {
     return <div style={{ textAlign:'center', color:'#fff' }}>Loading game…</div>

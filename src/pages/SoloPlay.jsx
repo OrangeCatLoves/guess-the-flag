@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useSocket } from '../contexts/SocketContext'
+import { useUser } from '../contexts/UserContext'
 
 function getClientId() {
   let cid = localStorage.getItem('gtfClientId')
@@ -12,7 +13,7 @@ function getClientId() {
 export default function SoloPlay() {
   const navigate = useNavigate()
   const { socket } = useSocket()
-
+  const { user } = useUser()
   const initialParam = new URLSearchParams(useLocation().search).get('session')
   const [clientId]   = useState(getClientId)
   const [sessionId, setSessionId] = useState(initialParam || null)
@@ -31,9 +32,13 @@ export default function SoloPlay() {
   useEffect(() => {
     if (!socket || !clientId) return
     if (sessionId) {
-      socket.emit('join-solo', { sessionId, clientId })
+      const payload = { sessionId, clientId }
+      if (!user.guest) payload.userId = user.userId
+      socket.emit('join-solo', payload)
     } else {
-      socket.emit('solo-start', { clientId })
+      const payload = { clientId }
+      if (!user.guest) payload.userId = user.userId
+      socket.emit('solo-start', payload)
     }
   }, [socket, clientId, sessionId])
 
@@ -117,6 +122,16 @@ export default function SoloPlay() {
     socket.on('solo-game-over', onOver)
     return () => socket.off('solo-game-over', onOver)
   }, [socket, navigate])
+
+  // re-register on play page load so server knows who this socket is
+  useEffect(() => {
+    if (!socket || !user.username) return
+    socket.emit('register', {
+      userId:   user.userId,
+      username: user.username,
+      guest:    user.guest
+    })
+  }, [socket, user.userId, user.username, user.guest])
 
   const submitGuess = () => {
     if (!guess.trim() || !sessionId) return
