@@ -89,136 +89,114 @@ export default function LoginPage() {
   }
 
   return (
-    <div style={{ maxWidth: 400, margin: '5rem auto', textAlign: 'center' }}>
-      <h2>Login Page</h2>
-      <div style={{ marginBottom: '1rem' }}>
-        {['login','register','change'].map(m => (
-          <button
-            key={m}
-            onClick={() => setMode(m)}
-            style={{
-              margin: '0 .5rem',
-              padding: '.5rem 1rem',
-              background: mode===m ? '#28a745' : '#ddd',
-              color: mode===m ? '#fff' : '#333',
-              border: 'none',
-              borderRadius: 4,
-              cursor: 'pointer'
-            }}
-          >
-            {m === 'login'
-              ? 'Login'
-              : m === 'register'
-              ? 'Create Account'
-              : 'Change Password'}
-          </button>
-        ))}
-      </div>
+    <div className="login-page">
+      <div className="login-card">
+        <h1 className="login-title">GuessTheFlag</h1>
 
-      {/* Guest button always available */}
-        <button onClick={handleGuest} style={guestBtn}>
-        Play as Guest
+        {/* Mode Tabs */}
+        <div className="login-tabs">
+          <button
+            className={`tab-btn ${mode==='login'?'active':''}`}
+            onClick={() => setMode('login')}
+          >Login</button>
+          <button
+            className={`tab-btn ${mode==='register'?'active':''}`}
+            onClick={() => setMode('register')}
+          >Sign Up</button>
+          <button
+            className={`tab-btn ${mode==='change'?'active':''}`}
+            onClick={() => setMode('change')}
+          >Change Password</button>
+        </div>
+
+        {/* Guest */}
+        <button className="btn btn-guest" onClick={handleGuest}>
+          Play as Guest
         </button>
 
-      {/* LOGIN */}
-      {mode === 'login' && (
-        <>
-          <input
-            style={inputStyle}
-            placeholder="Username or Email"
-            value={identifier}
-            onChange={e => setIdentifier(e.target.value)}
-          /><br/>
-          <input
-            style={inputStyle}
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={e => setPassword(e.target.value)}
-          /><br/>
-          <button style={submitStyle} onClick={handleLogin}>
-            Login
-          </button>
-        </>
-      )}
+        {/* Form */}
+        <div className="login-form">
+          {mode === 'login' && (
+            <>
+              <input
+                className="input-field"
+                placeholder="Username or Email"
+                value={identifier}
+                onChange={e => setIdentifier(e.target.value)}
+              />
+              <input
+                className="input-field"
+                type="password"
+                placeholder="Password"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+              />
+              <button className="btn btn-primary" onClick={handleLogin}>
+                Login
+              </button>
+              <p>
+                Sign up to compete on the leaderboard and save your progress!
+              </p>
+            </>
+          )}
 
-      {/* REGISTER */}
-      {mode === 'register' && (
-        <>
-          <input
-            style={inputStyle}
-            placeholder="Username"
-            value={username}
-            onChange={e => setUsername(e.target.value)}
-          /><br/>
-          <input
-            style={inputStyle}
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={e => setEmail(e.target.value)}
-          /><br/>
-          <input
-            style={inputStyle}
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={e => setPassword(e.target.value)}
-          /><br/>
-          <button style={submitStyle} onClick={handleRegister}>
-            Create Account
-          </button>
-        </>
-      )}
+          {mode === 'register' && (
+            <>
+              <input
+                className="input-field"
+                placeholder="Username"
+                value={username}
+                onChange={e => setUsername(e.target.value)}
+              />
+              <input
+                className="input-field"
+                type="email"
+                placeholder="Email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+              />
+              <input
+                className="input-field"
+                type="password"
+                placeholder="Password"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+              />
+              <button className="btn btn-primary" onClick={handleRegister}>
+                Create Account
+              </button>
+            </>
+          )}
 
-      {/* CHANGE PASSWORD */}
-      {mode === 'change' && (
-        <>
-          <input
-            style={inputStyle}
-            placeholder="Username or Email"
-            value={identifier}
-            onChange={e => setIdentifier(e.target.value)}
-          /><br/>
-          <input
-            style={inputStyle}
-            type="password"
-            placeholder="Old Password"
-            value={oldPassword}
-            onChange={e => setOld(e.target.value)}
-          /><br/>
-          <input
-            style={inputStyle}
-            type="password"
-            placeholder="New Password"
-            value={newPassword}
-            onChange={e => setNew(e.target.value)}
-          /><br/>
-          <button style={submitStyle} onClick={handleChange}>
-            Change Password
-          </button>
-        </>
-      )}
+          {mode === 'change' && (
+            <>
+              <input
+                className="input-field"
+                placeholder="Username or Email"
+                value={identifier}
+                onChange={e => setIdentifier(e.target.value)}
+              />
+              <input
+                className="input-field"
+                type="password"
+                placeholder="Old Password"
+                value={oldPassword}
+                onChange={e => setOld(e.target.value)}
+              />
+              <input
+                className="input-field"
+                type="password"
+                placeholder="New Password"
+                value={newPassword}
+                onChange={e => setNew(e.target.value)}
+              />
+              <button className="btn btn-primary" onClick={handleChange}>
+                Change Password
+              </button>
+            </>
+          )}
+        </div>
+      </div>
     </div>
   )
 }
-
-const inputStyle = {
-  width: '100%',
-  padding: '.5rem',
-  margin: '.5rem 0',
-  fontSize: '1rem'
-}
-
-const submitStyle = {
-  marginTop: '1rem',
-  padding: '.5rem 1.5rem',
-  fontSize: '1rem',
-  background: '#28a745',
-  color: '#fff',
-  border: 'none',
-  borderRadius: 4,
-  cursor: 'pointer'
-}
-
-const guestBtn = { margin:'1rem 0', padding:'.5rem 1.5rem', background:'#007bff', color:'#fff', border:'none', borderRadius:4, cursor:'pointer' }
