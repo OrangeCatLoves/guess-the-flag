@@ -255,7 +255,9 @@ export default function Play() {
 
         <div className="hints-list">
           {usedHints.map((h, i) => (
-            <p key={i} className="hint-text">{h}</p>
+            <div key={i} className="hint-badge">
+              🔍 {h}
+            </div>
           ))}
         </div>
 

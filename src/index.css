@@ -76,6 +76,21 @@ body {
   background: #0277BD;
   transform: translateY(-2px);
 }
+/* each hint badge */
+.hint-badge {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  border-radius: 12px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+.hint-badge:hover {
+  background: rgba(0, 0, 0, 0.6);
+  cursor: default;
+}
 .btn-leaderboard {
   background: #008865;
 }
@@ -138,7 +153,12 @@ body {
   margin-bottom: 1rem;
 }
 .hints-list {
-  margin-bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 1rem 0;
+  justify-content: center;    /* ← center the badges horizontally */
+  align-content: center;      /* ← center on multiple rows if they wrap */
 }
 .hint-text {
   margin: 0.25rem 0;
