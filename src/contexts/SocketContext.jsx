@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
 
-const SocketContext = createContext();
+const SocketContext = createContext({ socket: null });
 
 export const useSocket = () => useContext(SocketContext);
 

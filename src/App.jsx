@@ -6,17 +6,21 @@ import Results from './pages/Results'
 import SoloPlay from './pages/SoloPlay'
 import SoloResults from './pages/SoloResults'
 import Leaderboard from './pages/Leaderboard'
+import GlobalModals from './components/GlobalModals'
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/home" element={<Home />} />
-      <Route path="/" element={<LoginPage />} />
-      <Route path="/play" element={<Play />} />
-      <Route path="/results" element={<Results />} />
-      <Route path="/solo" element={<SoloPlay />} />
-      <Route path="/solo-results" element={<SoloResults />} />
-      <Route path="/leaderboard" element={<Leaderboard />} />
-    </Routes>
+    <>
+      <GlobalModals />
+      <Routes>
+        <Route path="/home" element={<Home />} />
+        <Route path="/" element={<LoginPage />} />
+        <Route path="/play" element={<Play />} />
+        <Route path="/results" element={<Results />} />
+        <Route path="/solo" element={<SoloPlay />} />
+        <Route path="/solo-results" element={<SoloResults />} />
+        <Route path="/leaderboard" element={<Leaderboard />} />
+      </Routes>
+    </>
   )
 }

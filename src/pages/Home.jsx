@@ -4,7 +4,6 @@ import '../index.css'
 import { useUser } from '../contexts/UserContext'
 import { useSocket } from '../contexts/SocketContext'
 import DuelModal from '../components/DuelModal'
-import InviteModal from '../components/InviteModal'
 
 export default function Home() {
   const { user } = useUser() // get user info from context
@@ -15,7 +14,6 @@ export default function Home() {
   const [onlineUsersList, setOnlineUsersList] = useState([])
   const [showModal, setShowModal] = useState(false)
   const [selectedOpponent, setSelectedOpponent] = useState(null)
-  const [invitation, setInvitation] = useState(null);
 
   useEffect(() => {
     if (!socket) return
@@ -24,14 +22,6 @@ export default function Home() {
     })
     return () => { socket.off('start-duel') }
   }, [socket])
-
-  useEffect(() => {
-    if (!socket) return;
-    socket.on('invite-received', data => {
-      setInvitation(data);
-    });
-    return () => socket.off('invite-received');
-  }, [socket]);
 
   // Register with the socket server as soon as we have both socket & user
   useEffect(() => {
@@ -100,18 +90,6 @@ export default function Home() {
               setShowModal(false);
             }}
             onClose={() => setShowModal(false)}
-          />
-        )}
-        {invitation && (
-          <InviteModal
-            invitation={invitation}
-            onAccept={() => {
-              socket.emit('accept-invite', {
-                inviterSocketId: invitation.socketId
-              });
-              setInvitation(null);
-            }}
-            onReject={() => setInvitation(null)}
           />
         )}
 
