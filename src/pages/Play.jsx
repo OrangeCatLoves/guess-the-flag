@@ -26,7 +26,8 @@ export default function Play() {
   const [session,    setSession]     = useState(null)
   const [round,      setRound]       = useState(1)
   const [timeLeft,   setTimeLeft]    = useState(ROUND_DURATION)
-  const [usedHints,  setUsedHints]   = useState([])
+  const [hintMask,    setHintMask]    = useState('')
+  const [hintsUsed,   setHintsUsed]   = useState(0)
   const [guess,      setGuess]       = useState('')
   const [totalScore, setTotalScore]  = useState(0)
   const [submitted,  setSubmitted]   = useState(false)
@@ -57,11 +58,16 @@ export default function Play() {
 
   // reset per‑round UI
   useEffect(() => {
-    setUsedHints([])
+    if (session?.flags?.[round-1]?.code) {
+      const code = session.flags[round-1].code.replace(/-/g,' ')
+      const mask = code.split('').map(c => /[A-Za-z]/.test(c) ? '_' : c).join('')
+      setHintMask(mask)
+      setHintsUsed(0)
+    }
     setGuess('')
     setSubmitted(false)
     setRehydrated(false)
-  }, [round])
+  }, [round, session])
 
   // re‑join & rehydrate hints, score & submit‑status
   useEffect(() => {
@@ -97,19 +103,25 @@ export default function Play() {
 
   // request a hint
   const handleUseHint = () => {
-    if (submitted || usedHints.length >= 3) return
+    if (submitted || hintsUsed >= 3) return
     socket.emit('use-hint', { sessionId, round, clientId })
   }
 
-  // receive hint(s)
+  // receive our new mask updates
   useEffect(() => {
     if (!socket) return
-    const onHint = ({ hint, error }) => {
-      if (error) alert(error)
-      else      setUsedHints(h => [...h, hint])
+    const onUpdate = ({ mask, used }) => {
+      setHintMask(mask)
+      setHintsUsed(used)
     }
-    socket.on('hint-selected', onHint)
-    return () => { socket.off('hint-selected', onHint) }
+    const onError  = ( msg ) => alert(msg)
+
+    socket.on('hint-updated', onUpdate)
+    socket.on('hint-error',   onError)
+    return () => {
+      socket.off('hint-updated', onUpdate)
+      socket.off('hint-error',   onError)
+    }
   }, [socket])
 
   // listen for incorrect-guess
@@ -171,7 +183,7 @@ export default function Play() {
     if (!guess.trim()) return alert('Please enter a guess!');
     socket.emit('submit-guess', {
       sessionId, round, guess,
-      hintsUsed: usedHints.length,
+      hintsUsed: hintsUsed,
       timeLeft, clientId
     });
   }
@@ -247,18 +259,25 @@ export default function Play() {
 
         <button
           className="btn hint-btn"
-          disabled={usedHints.length >= 3 || submitted}
+          disabled={hintsUsed >= 3 || submitted}
           onClick={handleUseHint}
         >
-          Use Hint ({usedHints.length}/3)
+          Use Hint ({hintsUsed}/3)
         </button>
 
         <div className="hints-list">
-          {usedHints.map((h, i) => (
-            <div key={i} className="hint-badge">
-              🔍 {h}
-            </div>
-          ))}
+          <p
+            className="hint-text"
+            style={{
+              fontFamily:   'monospace',
+              letterSpacing:'0.25em',
+              background:   'rgba(0,0,0,0.05)',
+              padding:      '0.5rem 1rem',
+              borderRadius: '0.5rem'
+            }}
+          >
+            {hintMask}
+          </p>
         </div>
 
         <div className="play-input-group">
