@@ -27,6 +27,8 @@ export default function SoloPlay() {
   const [correct,    setCorrect]    = useState(false)
   const [totalScore, setTotalScore] = useState(0)
   const [lastDelta,  setLastDelta]  = useState(null)
+  const [hintMask,   setHintMask]   = useState('')
+  const [hintsUsed,  setHintsUsed]  = useState(0)
 
   // Start or join
   useEffect(() => {
@@ -78,6 +80,11 @@ export default function SoloPlay() {
     const onFlag = ({ flag }) => {
       setFlag(flag)
       setGuess('')
+      // reset hint UI for the new flag
+      const name = flag.code.replace(/-/g,' ')
+      const mask = name.split('').map(c=> /[A-Za-z]/.test(c)? '_' : c).join('')
+      setHintMask(mask)
+      setHintsUsed(0)
     }
     socket.on('solo-flag', onFlag)
     return () => socket.off('solo-flag', onFlag)
@@ -105,6 +112,26 @@ export default function SoloPlay() {
       // optional toast for skip
     }
 
+    // hint responses
+    const onHint = ({ mask, used, penalty, totalScore: newScore }) => {
+      setHintMask(mask)
+      setHintsUsed(used)
+
+      // only show a deduction if penalty is a real number
+      if (typeof penalty === 'number') {
+        setLastDelta(`-${penalty}`)
+        setTimeout(() => setLastDelta(null), 1500)
+      }
+
+      // only update the score if the server actually sent one
+      if (typeof newScore === 'number') {
+        setTotalScore(newScore)
+      }
+    }
+    const onHintErr = msg => alert(msg)
+
+    socket.on('solo-hint',       onHint)
+    socket.on('solo-hint-error', onHintErr)
     socket.on('solo-wrong',   onWrong)
     socket.on('solo-correct', onCorrect)
     socket.on('solo-skipped', onSkipped)
@@ -112,6 +139,8 @@ export default function SoloPlay() {
       socket.off('solo-wrong',   onWrong)
       socket.off('solo-correct', onCorrect)
       socket.off('solo-skipped', onSkipped)
+      socket.off('solo-hint',       onHint)
+      socket.off('solo-hint-error', onHintErr)
     }
   }, [socket])
 
@@ -181,8 +210,37 @@ export default function SoloPlay() {
             maxLength={60}
             className="guess-input"
           />
-          <button className="btn submit-btn" onClick={submitGuess}>Submit</button>
-          <button className="btn hint-btn"   onClick={skipFlag}>Skip</button>
+          <button className="btn submit-btn" onClick={submitGuess}>
+            Submit
+          </button>
+          <button
+            className="btn hint-btn"
+            disabled={hintsUsed >= 3}
+            onClick={() =>
+              socket.emit('solo-use-hint', { sessionId, clientId })
+            }
+          >
+            Use Hint ({hintsUsed}/3)
+          </button>
+          <button className="btn btn-back" onClick={skipFlag}>
+            Skip
+          </button>
+        </div>
+
+        {/* show the letter‐mask hint */}
+        <div className="hints-list">
+          <p
+            className="hint-text"
+            style={{
+              fontFamily:   'monospace',
+              letterSpacing:'0.25em',
+              background:   'rgba(0,0,0,0.05)',
+              padding:      '0.5rem 1rem',
+              borderRadius: '0.5rem'
+            }}
+          >
+            {hintMask}
+          </p>
         </div>
       </div>
     </div>
