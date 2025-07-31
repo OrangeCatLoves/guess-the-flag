@@ -1,5 +1,5 @@
 // src/pages/SoloPlay.jsx
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useSocket } from '../contexts/SocketContext'
 import { useUser } from '../contexts/UserContext'
@@ -30,6 +30,7 @@ export default function SoloPlay() {
   const [hintMask,   setHintMask]   = useState('')
   const [hintsUsed,  setHintsUsed]  = useState(0)
   const [skipAnswer, setSkipAnswer] = useState(null)
+  const inputRef = useRef(null)
 
   // Start or join
   useEffect(() => {
@@ -164,6 +165,13 @@ export default function SoloPlay() {
     })
   }, [socket, user.userId, user.username, user.guest])
 
+  // whenever the flag (i.e. new question) loads, focus the input
+   useEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.focus()
+    }
+   }, [flag])
+
   const submitGuess = () => {
     if (!guess.trim() || !sessionId) return
     socket.emit('solo-submit', { sessionId, guess })
@@ -236,6 +244,7 @@ export default function SoloPlay() {
         {/* 3) Guess input */}
         <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
           <input
+            ref={inputRef}
             type="text"
             value={guess}
             onChange={e => setGuess(e.target.value)}

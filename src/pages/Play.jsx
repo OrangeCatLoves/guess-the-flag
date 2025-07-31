@@ -1,4 +1,4 @@
-import React, { useState, useEffect }   from 'react'
+import React, { useState, useEffect, useRef, useLayoutEffect }   from 'react'
 import { useNavigate, useLocation }     from 'react-router-dom'
 import axios                            from 'axios'
 import { useSocket }                    from '../contexts/SocketContext'
@@ -36,6 +36,7 @@ export default function Play() {
   const [oppNotified, setOppNotified] = useState(false);
   const [correctGuess, setCorrectGuess] = useState(false);
   const [oppLeft, setOppLeft] = useState(false)
+  const inputRef = useRef(null)
 
   // fetch session & initial timer
   useEffect(() => {
@@ -68,6 +69,11 @@ export default function Play() {
     setSubmitted(false)
     setRehydrated(false)
   }, [round, session])
+
+  // after React has rendered the new round’s input, auto-focus it
+  useLayoutEffect(() => {
+    inputRef.current?.focus()
+  }, [round])
 
   // re‑join & rehydrate hints, score & submit‑status
   useEffect(() => {
@@ -282,6 +288,7 @@ export default function Play() {
 
         <div className="play-input-group">
           <input
+            ref={inputRef}
             type="text"
             value={guess}
             disabled={submitted}
