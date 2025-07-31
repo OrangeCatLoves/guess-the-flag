@@ -248,6 +248,7 @@ export default function SoloPlay() {
             type="text"
             value={guess}
             onChange={e => setGuess(e.target.value)}
+            onKeyDown={e => e.key === 'Enter' && submitGuess()}
             placeholder="Enter your guess"
             maxLength={60}
             className="guess-input"

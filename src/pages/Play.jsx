@@ -293,6 +293,7 @@ export default function Play() {
             value={guess}
             disabled={submitted}
             onChange={e => setGuess(e.target.value)}
+            onKeyDown={e => e.key === 'Enter' && handleSubmit()}
             placeholder="Enter your guess"
             maxLength={60}
             className="guess-input"
