@@ -335,6 +335,11 @@ body {
   background: #dc3545;
 }
 
+.alert.skip-answer {
+  background: #ffc107;
+  color: #000;
+}
+
 /* Slide-down keyframes */
 @keyframes slideDown {
   to {

@@ -29,6 +29,7 @@ export default function SoloPlay() {
   const [lastDelta,  setLastDelta]  = useState(null)
   const [hintMask,   setHintMask]   = useState('')
   const [hintsUsed,  setHintsUsed]  = useState(0)
+  const [skipAnswer, setSkipAnswer] = useState(null)
 
   // Start or join
   useEffect(() => {
@@ -106,10 +107,11 @@ export default function SoloPlay() {
       setTimeout(() => { setCorrect(false); setLastDelta(null) }, 2000)
     }
 
-    const onSkipped = ({ penalty, totalScore }) => {
+    const onSkipped = ({ penalty, totalScore, answer }) => {
       setLastDelta(`-${penalty.toFixed(2)}`)
       setTotalScore(totalScore)
-      // optional toast for skip
+      setSkipAnswer(answer)
+      setTimeout(() => setSkipAnswer(null), 2000)
     }
 
     // hint responses
@@ -187,6 +189,7 @@ export default function SoloPlay() {
         {/* Popups */}
         {wrong && <div className="alert incorrect">You got it wrong!</div>}
         {correct && <div className="alert correct-answer">You got it right!</div>}
+        {skipAnswer && <div className="alert skip-answer">⏭️ The correct answer was: {skipAnswer}</div>}
 
         {/* Timer & score */}
         <h2 className="play-heading">Time Left: {timeLeft}s</h2>
