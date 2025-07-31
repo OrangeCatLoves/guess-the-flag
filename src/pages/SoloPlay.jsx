@@ -182,17 +182,19 @@ export default function SoloPlay() {
 
   return (
     <div className="app-container">
-      <div className="content-card play-card" style={{ position:'relative' }}>
+      <div className="content-card play-card" style={{ position: 'relative' }}>
 
         {/* Popups */}
-        {wrong &&  <div className="alert incorrect">You got it wrong!</div>}
+        {wrong && <div className="alert incorrect">You got it wrong!</div>}
         {correct && <div className="alert correct-answer">You got it right!</div>}
 
+        {/* Timer & score */}
         <h2 className="play-heading">Time Left: {timeLeft}s</h2>
-        <p style={{ color:'#000', marginBottom:'0.75rem' }}>
+        <p style={{ color: '#000', marginBottom: '0.75rem' }}>
           Score: {totalScore.toFixed(2)} {lastDelta && <span>({lastDelta})</span>}
         </p>
 
+        {/* Flag */}
         <div className="flag-wrapper">
           <img
             src={`${API}${flag.imagePath}`}
@@ -201,7 +203,35 @@ export default function SoloPlay() {
           />
         </div>
 
-        <div className="play-input-group">
+        {/* 1) Use Hint button */}
+        <button
+          className="btn hint-btn"
+          disabled={hintsUsed >= 3}
+          onClick={() => socket.emit('solo-use-hint', { sessionId, clientId })}
+          style={{ margin: '1rem auto', display: 'block' }}
+        >
+          Use Hint ({hintsUsed}/3)
+        </button>
+
+        {/* 2) Hint mask */}
+        <div className="hints-list" style={{ marginBottom: '1rem' }}>
+          <p
+            className="hint-text"
+            style={{
+              fontFamily: 'monospace',
+              letterSpacing: '0.25em',
+              background: 'rgba(0,0,0,0.05)',
+              padding: '0.5rem 1rem',
+              borderRadius: '0.5rem',
+              margin: '0 auto'
+            }}
+          >
+            {hintMask}
+          </p>
+        </div>
+
+        {/* 3) Guess input */}
+        <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
           <input
             type="text"
             value={guess}
@@ -210,38 +240,25 @@ export default function SoloPlay() {
             maxLength={60}
             className="guess-input"
           />
+        </div>
+
+        {/* 4) Submit & Skip side-by-side */}
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'center',
+            gap: '1rem',
+            marginBottom: '1rem'
+          }}
+        >
           <button className="btn submit-btn" onClick={submitGuess}>
             Submit
-          </button>
-          <button
-            className="btn hint-btn"
-            disabled={hintsUsed >= 3}
-            onClick={() =>
-              socket.emit('solo-use-hint', { sessionId, clientId })
-            }
-          >
-            Use Hint ({hintsUsed}/3)
           </button>
           <button className="btn btn-back" onClick={skipFlag}>
             Skip
           </button>
         </div>
 
-        {/* show the letter‐mask hint */}
-        <div className="hints-list">
-          <p
-            className="hint-text"
-            style={{
-              fontFamily:   'monospace',
-              letterSpacing:'0.25em',
-              background:   'rgba(0,0,0,0.05)',
-              padding:      '0.5rem 1rem',
-              borderRadius: '0.5rem'
-            }}
-          >
-            {hintMask}
-          </p>
-        </div>
       </div>
     </div>
   )
