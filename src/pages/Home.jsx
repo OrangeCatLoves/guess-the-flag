@@ -96,12 +96,12 @@ export default function Home() {
         {/* --- DESCRIPTION (left‑aligned) --- */}
         <div style={{ maxWidth: '600px', margin: '0 auto' }}>
           <p>
-            <strong>Solo:</strong> You’re on your own—guess as many flags as you
+            <strong>Solo:</strong> You're on your own—guess as many flags as you
             can within a time limit.
           </p>
           <p>
             <strong>Duel:</strong> Challenge a friend! Pick an opponent and battle
-            head-to-head: 90 seconds, up to 3 hints, and see who scores higher.
+            head-to-head: 25 seconds, up to 3 hints, 5 rounds, and see who scores higher.
           </p>
           <p>
             <em>The faster</em> you answer, the more points you earn.{' '}
