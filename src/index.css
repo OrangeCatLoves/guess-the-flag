@@ -97,6 +97,9 @@ body {
 .btn-duel, .submit-btn, .btn-back {
   background: #7CB342;
 }
+.btn-close {
+  background: #7CB342;
+}
 .btn-duel:hover, .btn-duel:focus,
 .submit-btn:hover, .submit-btn:focus,
 .btn-back:hover, .btn-back:focus, .btn-leaderboard:hover {
