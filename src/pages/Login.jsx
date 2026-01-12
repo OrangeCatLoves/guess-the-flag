@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import axios from 'axios'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { useUser } from '../contexts/UserContext'
 
 export default function Login() {
@@ -196,6 +196,17 @@ export default function Login() {
             </>
           )}
         </div>
+
+        {/* Legal Links */}
+        <p style={{ marginTop: '1.5rem', fontSize: '0.85rem', color: '#666' }}>
+          By using GuessTheFlag, you agree to our{' '}
+          <Link to="/terms" style={{ color: '#1976d2' }}>Terms of Service</Link>
+          {' '}and{' '}
+          <Link to="/privacy" style={{ color: '#1976d2' }}>Privacy Policy</Link>
+        </p>
+        <p style={{ fontSize: '0.85rem', color: '#666' }}>
+          <Link to="/contact" style={{ color: '#1976d2' }}>Contact Us</Link>
+        </p>
       </div>
     </div>
   )
