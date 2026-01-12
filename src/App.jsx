@@ -1,8 +1,8 @@
 import { Routes, Route } from 'react-router-dom'
 import Home from './pages/Home'
-import Play from './pages/Play'
-import LoginPage from './pages/LoginPage'
-import Results from './pages/Results'
+import DuelPlay from './pages/DuelPlay'
+import Login from './pages/Login'
+import DuelResults from './pages/DuelResults'
 import SoloPlay from './pages/SoloPlay'
 import SoloResults from './pages/SoloResults'
 import Leaderboard from './pages/Leaderboard'
@@ -14,9 +14,9 @@ export default function App() {
       <GlobalModals />
       <Routes>
         <Route path="/home" element={<Home />} />
-        <Route path="/" element={<LoginPage />} />
-        <Route path="/play" element={<Play />} />
-        <Route path="/results" element={<Results />} />
+        <Route path="/" element={<Login />} />
+        <Route path="/play" element={<DuelPlay />} />
+        <Route path="/results" element={<DuelResults />} />
         <Route path="/solo" element={<SoloPlay />} />
         <Route path="/solo-results" element={<SoloResults />} />
         <Route path="/leaderboard" element={<Leaderboard />} />

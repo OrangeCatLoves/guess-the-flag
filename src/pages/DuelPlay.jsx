@@ -13,7 +13,7 @@ function getClientId() {
   return cid
 }
 
-export default function Play() {
+export default function DuelPlay() {
   const navigate      = useNavigate()
   const sessionId     = new URLSearchParams(useLocation().search).get('session')
   const API           = import.meta.env.VITE_API_URL
@@ -70,7 +70,7 @@ export default function Play() {
     setRehydrated(false)
   }, [round, session])
 
-  // after React has rendered the new round’s input, auto-focus it
+  // after React has rendered the new round's input, auto-focus it
   useLayoutEffect(() => {
     inputRef.current?.focus()
   }, [round])
@@ -244,11 +244,11 @@ export default function Play() {
         )}
 
         {/* Correct guess (green) */}
-        {correctGuess && 
+        {correctGuess &&
         <div className="alert correct-answer">Correct! Well done!</div>}
 
         {oppLeft && <div className="alert opponent-left">Your opponent has left the duel. Returning to home.</div>}
-        
+
         <h2 className="play-heading">Flag #{round}</h2>
 
         <div className="flag-wrapper">

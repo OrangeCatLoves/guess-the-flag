@@ -264,11 +264,11 @@ export default function SoloPlay() {
             marginBottom: '1rem'
           }}
         >
-          <button className="btn submit-btn" onClick={submitGuess}>
-            Submit
-          </button>
           <button className="btn btn-back" onClick={skipFlag}>
             Skip
+          </button>
+          <button className="btn submit-btn" onClick={submitGuess}>
+            Submit
           </button>
         </div>
 

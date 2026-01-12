@@ -3,7 +3,7 @@ import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 import { useUser } from '../contexts/UserContext'
 
-export default function LoginPage() {
+export default function Login() {
   const { login } = useUser() // get login function from context
   const [mode, setMode] = useState('login')           // 'login' | 'register' | 'change'
   const [identifier, setIdentifier] = useState('')    // username/email for login

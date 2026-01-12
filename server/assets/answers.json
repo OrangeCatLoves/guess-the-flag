@@ -1,0 +1,781 @@
+{
+  "afghanistan": [
+    "Afghanistan",
+    "Islamic Republic of Afghanistan"
+  ],
+  "albania": [
+    "Albania",
+    "Republic of Albania"
+  ],
+  "algeria": [
+    "Algeria",
+    "People's Democratic Republic of Algeria"
+  ],
+  "andorra": [
+    "Andorra",
+    "Principality of Andorra"
+  ],
+  "angola": [
+    "Angola",
+    "Republic of Angola"
+  ],
+  "antigua-and-barbuda": [
+    "Antigua and Barbuda"
+  ],
+  "argentina": [
+    "Argentina",
+    "Argentine Republic"
+  ],
+  "armenia": [
+    "Armenia",
+    "Republic of Armenia"
+  ],
+  "australia": [
+    "Australia",
+    "Commonwealth of Australia"
+  ],
+  "austria": [
+    "Austria",
+    "Republic of Austria"
+  ],
+  "azerbaijan": [
+    "Azerbaijan",
+    "Republic of Azerbaijan"
+  ],
+  "bahamas": [
+    "Bahamas",
+    "Commonwealth of the Bahamas"
+  ],
+  "bahrain": [
+    "Bahrain",
+    "Kingdom of Bahrain"
+  ],
+  "bangladesh": [
+    "Bangladesh",
+    "People's Republic of Bangladesh"
+  ],
+  "barbados": [
+    "Barbados"
+  ],
+  "belarus": [
+    "Belarus",
+    "Republic of Belarus"
+  ],
+  "belgium": [
+    "Belgium",
+    "Kingdom of Belgium"
+  ],
+  "belize": [
+    "Belize"
+  ],
+  "benin": [
+    "Benin",
+    "Republic of Benin"
+  ],
+  "bhutan": [
+    "Bhutan",
+    "Kingdom of Bhutan"
+  ],
+  "bolivia": [
+    "Bolivia",
+    "Plurinational State of Bolivia"
+  ],
+  "bosnia-and-herzegovina": [
+    "Bosnia and Herzegovina",
+    "Republic of Bosnia and Herzegovina"
+  ],
+  "botswana": [
+    "Botswana",
+    "Republic of Botswana"
+  ],
+  "brazil": [
+    "Brazil",
+    "Federative Republic of Brazil"
+  ],
+  "brunei": [
+    "Brunei",
+    "Brunei Darussalam",
+    "Negara Brunei Darussalam"
+  ],
+  "bulgaria": [
+    "Bulgaria",
+    "Republic of Bulgaria"
+  ],
+  "burkina-faso": [
+    "Burkina Faso"
+  ],
+  "burundi": [
+    "Burundi",
+    "Republic of Burundi"
+  ],
+  "cape-verde": [
+    "Cabo Verde",
+    "Cape Verde",
+    "Republic of Cabo Verde"
+  ],
+  "cambodia": [
+    "Cambodia",
+    "Kingdom of Cambodia"
+  ],
+  "cameroon": [
+    "Cameroon",
+    "Republic of Cameroon"
+  ],
+  "canada": [
+    "Canada"
+  ],
+  "central-african-republic": [
+    "Central African Republic"
+  ],
+  "chad": [
+    "Chad",
+    "Republic of Chad"
+  ],
+  "chile": [
+    "Chile",
+    "Republic of Chile"
+  ],
+  "china": [
+    "China",
+    "People's Republic of China",
+    "Republic of China"
+  ],
+  "colombia": [
+    "Colombia",
+    "Republic of Colombia"
+  ],
+  "comoros": [
+    "Comoros",
+    "Union of the Comoros"
+  ],
+  "congo": [
+    "Congo",
+    "Republic of the Congo"
+  ],
+  "dr-congo": [
+    "The Democratic Republic of the Congo",
+    "Democratic Republic of the Congo",
+    "DR Congo",
+    "Congo-Kinshasa"
+  ],
+  "costa-rica": [
+    "Costa Rica",
+    "Republic of Costa Rica"
+  ],
+  "croatia": [
+    "Croatia",
+    "Republic of Croatia"
+  ],
+  "ivory-coast": [
+    "Côte d'Ivoire",
+    "Cote d'Ivoire",
+    "Ivory Coast",
+    "Republic of Côte d'Ivoire",
+    "Republic of Cote d'Ivoire"
+  ],
+  "cuba": [
+    "Cuba",
+    "Republic of Cuba"
+  ],
+  "cyprus": [
+    "Cyprus",
+    "Republic of Cyprus"
+  ],
+  "czechia": [
+    "Czechia",
+    "Czech Republic"
+  ],
+  "denmark": [
+    "Denmark",
+    "Kingdom of Denmark"
+  ],
+  "djibouti": [
+    "Djibouti",
+    "Republic of Djibouti"
+  ],
+  "dominica": [
+    "Dominica",
+    "Commonwealth of Dominica"
+  ],
+  "dominican-republic": [
+    "Dominican Republic"
+  ],
+  "ecuador": [
+    "Ecuador",
+    "Republic of Ecuador"
+  ],
+  "egypt": [
+    "Egypt",
+    "Arab Republic of Egypt"
+  ],
+  "el-salvador": [
+    "El Salvador",
+    "Republic of El Salvador"
+  ],
+  "equatorial-guinea": [
+    "Equatorial Guinea",
+    "Republic of Equatorial Guinea"
+  ],
+  "eritrea": [
+    "Eritrea",
+    "the State of Eritrea"
+  ],
+  "estonia": [
+    "Estonia",
+    "Republic of Estonia"
+  ],
+  "eswatini": [
+    "Eswatini",
+    "Kingdom of Eswatini"
+  ],
+  "ethiopia": [
+    "Ethiopia",
+    "Federal Democratic Republic of Ethiopia"
+  ],
+  "fiji": [
+    "Fiji",
+    "Republic of Fiji"
+  ],
+  "finland": [
+    "Finland",
+    "Republic of Finland"
+  ],
+  "france": [
+    "France",
+    "French Republic",
+    "Republic of France"
+  ],
+  "gabon": [
+    "Gabon",
+    "Gabonese Republic"
+  ],
+  "gambia": [
+    "Gambia",
+    "Republic of the Gambia",
+    "Islamic Republic of The Gambia"
+  ],
+  "georgia": [
+    "Georgia"
+  ],
+  "germany": [
+    "Germany",
+    "Federal Republic of Germany"
+  ],
+  "ghana": [
+    "Ghana",
+    "Republic of Ghana"
+  ],
+  "greece": [
+    "Greece",
+    "Hellenic Republic"
+  ],
+  "grenada": [
+    "Grenada"
+  ],
+  "guatemala": [
+    "Guatemala",
+    "Republic of Guatemala"
+  ],
+  "guinea": [
+    "Guinea",
+    "Republic of Guinea"
+  ],
+  "guinea-bissau": [
+    "Guinea-Bissau",
+    "Guinea Bissau",
+    "Republic of Guinea-Bissau"
+  ],
+  "guyana": [
+    "Guyana",
+    "Republic of Guyana",
+    "Co-operative Republic of Guyana"
+  ],
+  "haiti": [
+    "Haiti",
+    "Republic of Haiti"
+  ],
+  "honduras": [
+    "Honduras",
+    "Republic of Honduras"
+  ],
+  "hungary": [
+    "Hungary"
+  ],
+  "iceland": [
+    "Iceland",
+    "Republic of Iceland"
+  ],
+  "india": [
+    "India",
+    "Republic of India"
+  ],
+  "indonesia": [
+    "Indonesia",
+    "Republic of Indonesia"
+  ],
+  "iran": [
+    "Iran",
+    "Islamic Republic of Iran"
+  ],
+  "iraq": [
+    "Iraq",
+    "Republic of Iraq"
+  ],
+  "ireland": [
+    "Ireland"
+  ],
+  "israel": [
+    "Israel",
+    "State of Israel"
+  ],
+  "italy": [
+    "Italy",
+    "Italian Republic"
+  ],
+  "jamaica": [
+    "Jamaica"
+  ],
+  "japan": [
+    "Japan"
+  ],
+  "jordan": [
+    "Jordan",
+    "Hashemite Kingdom of Jordan"
+  ],
+  "kazakhstan": [
+    "Kazakhstan",
+    "Republic of Kazakhstan"
+  ],
+  "kenya": [
+    "Kenya",
+    "Republic of Kenya"
+  ],
+  "kiribati": [
+    "Kiribati",
+    "Republic of Kiribati"
+  ],
+  "north-korea": [
+    "North Korea",
+    "Democratic People's Republic of Korea",
+    "DPR Korea"
+  ],
+  "south-korea": [
+    "South Korea",
+    "Republic of Korea"
+  ],
+  "kosovo": [
+    "Kosovo",
+    "Republic of Kosovo"
+  ],
+  "kuwait": [
+    "Kuwait",
+    "State of Kuwait"
+  ],
+  "kyrgyzstan": [
+    "Kyrgyzstan",
+    "Kyrgyz Republic"
+  ],
+  "laos": [
+    "Laos",
+    "Lao People's Democratic Republic"
+  ],
+  "latvia": [
+    "Latvia",
+    "Republic of Latvia"
+  ],
+  "lebanon": [
+    "Lebanon",
+    "Lebanese Republic"
+  ],
+  "lesotho": [
+    "Lesotho",
+    "Kingdom of Lesotho"
+  ],
+  "liberia": [
+    "Liberia",
+    "Republic of Liberia"
+  ],
+  "libya": [
+    "Libya",
+    "State of Libya"
+  ],
+  "liechtenstein": [
+    "Liechtenstein",
+    "Principality of Liechtenstein"
+  ],
+  "lithuania": [
+    "Lithuania",
+    "Republic of Lithuania"
+  ],
+  "luxembourg": [
+    "Luxembourg",
+    "Grand Duchy of Luxembourg"
+  ],
+  "madagascar": [
+    "Madagascar",
+    "Republic of Madagascar"
+  ],
+  "malawi": [
+    "Malawi",
+    "Republic of Malawi"
+  ],
+  "malaysia": [
+    "Malaysia"
+  ],
+  "maldives": [
+    "Maldives",
+    "Republic of Maldives"
+  ],
+  "mali": [
+    "Mali",
+    "Republic of Mali"
+  ],
+  "malta": [
+    "Malta",
+    "Republic of Malta"
+  ],
+  "marshall-islands": [
+    "Marshall Islands",
+    "Republic of the Marshall Islands"
+  ],
+  "mauritania": [
+    "Mauritania",
+    "Islamic Republic of Mauritania"
+  ],
+  "mauritius": [
+    "Mauritius",
+    "Republic of Mauritius"
+  ],
+  "mexico": [
+    "Mexico",
+    "United Mexican States"
+  ],
+  "micronesia": [
+    "micronesia",
+    "Federated States of Micronesia"
+  ],
+  "moldova": [
+    "Moldova",
+    "Republic of Moldova"
+  ],
+  "monaco": [
+    "Monaco",
+    "Principality of Monaco"
+  ],
+  "mongolia": [
+    "Mongolia"
+  ],
+  "montenegro": [
+    "Montenegro"
+  ],
+  "morocco": [
+    "Morocco",
+    "Kingdom of Morocco"
+  ],
+  "mozambique": [
+    "Mozambique",
+    "Republic of Mozambique"
+  ],
+  "myanmar": [
+    "Myanmar",
+    "Republic of the Union of Myanmar"
+  ],
+  "namibia": [
+    "Namibia",
+    "Republic of Namibia"
+  ],
+  "nauru": [
+    "Nauru",
+    "Republic of Nauru"
+  ],
+  "nepal": [
+    "Nepal",
+    "Federal Democratic Republic of Nepal"
+  ],
+  "netherlands": [
+    "Netherlands",
+    "Kingdom of the Netherlands"
+  ],
+  "new-zealand": [
+    "New Zealand"
+  ],
+  "nicaragua": [
+    "Nicaragua",
+    "Republic of Nicaragua"
+  ],
+  "niger": [
+    "Niger",
+    "Republic of the Niger",
+    "Nigga",
+    "Nigger"
+  ],
+  "nigeria": [
+    "Nigeria",
+    "Federal Republic of Nigeria"
+  ],
+  "north-macedonia": [
+    "North Macedonia",
+    "Republic of North Macedonia"
+  ],
+  "norway": [
+    "Norway",
+    "Kingdom of Norway"
+  ],
+  "oman": [
+    "Oman",
+    "Sultanate of Oman"
+  ],
+  "pakistan": [
+    "Pakistan",
+    "Islamic Republic of Pakistan"
+  ],
+  "palau": [
+    "Palau",
+    "Republic of Palau"
+  ],
+  "panama": [
+    "Panama",
+    "Republic of Panama"
+  ],
+  "papua-new-guinea": [
+    "Papua New Guinea",
+    "Independent State of Papua New Guinea"
+  ],
+  "paraguay": [
+    "Paraguay",
+    "Republic of Paraguay"
+  ],
+  "peru": [
+    "Peru",
+    "Republic of Peru"
+  ],
+  "philippines": [
+    "Philippines",
+    "Republic of the Philippines"
+  ],
+  "poland": [
+    "Poland",
+    "Republic of Poland"
+  ],
+  "portugal": [
+    "Portugal",
+    "Portuguese Republic",
+    "Republic of Portugal"
+  ],
+  "qatar": [
+    "Qatar",
+    "State of Qatar"
+  ],
+  "romania": [
+    "Romania"
+  ],
+  "russia": [
+    "Russia",
+    "Russian Federation"
+  ],
+  "rwanda": [
+    "Rwanda",
+    "Rwandese Republic",
+    "Republic of Rwanda"
+  ],
+  "saint-kitts-and-nevis": [
+    "Saint Kitts and Nevis",
+    "Federation of Saint Kitts and Nevis",
+    "Federation of Saint Christopher and Nevis"
+  ],
+  "saint-lucia": [
+    "Saint Lucia"
+  ],
+  "saint-vincent-and-the-grenadines": [
+    "Saint Vincent and the Grenadines"
+  ],
+  "samoa": [
+    "Samoa",
+    "Independent State of Samoa"
+  ],
+  "san-marino": [
+    "San Marino",
+    "Republic of San Marino"
+  ],
+  "sao-tome-and-principe": [
+    "Sao Tome and Principe",
+    "Democratic Republic of Sao Tome and Principe"
+  ],
+  "saudi-arabia": [
+    "Saudi Arabia",
+    "Kingdom of Saudi Arabia"
+  ],
+  "senegal": [
+    "Senegal",
+    "Republic of Senegal"
+  ],
+  "serbia": [
+    "Serbia",
+    "Republic of Serbia"
+  ],
+  "seychelles": [
+    "Seychelles",
+    "Republic of Seychelles"
+  ],
+  "sierra-leone": [
+    "Sierra Leone",
+    "Republic of Sierra Leone"
+  ],
+  "singapore": [
+    "Singapore",
+    "Republic of Singapore"
+  ],
+  "slovakia": [
+    "Slovakia",
+    "Slovak Republic"
+  ],
+  "slovenia": [
+    "Slovenia",
+    "Republic of Slovenia"
+  ],
+  "solomon-islands": [
+    "Solomon Islands"
+  ],
+  "somalia": [
+    "Somalia",
+    "Federal Republic of Somalia"
+  ],
+  "south-africa": [
+    "South Africa",
+    "Republic of South Africa"
+  ],
+  "south-sudan": [
+    "South Sudan",
+    "Republic of South Sudan"
+  ],
+  "spain": [
+    "Spain",
+    "Kingdom of Spain"
+  ],
+  "sri-lanka": [
+    "Sri Lanka",
+    "Democratic Socialist Republic of Sri Lanka"
+  ],
+  "sudan": [
+    "Sudan",
+    "Republic of the Sudan"
+  ],
+  "suriname": [
+    "Suriname",
+    "Republic of Suriname"
+  ],
+  "sweden": [
+    "Sweden",
+    "Kingdom of Sweden"
+  ],
+  "switzerland": [
+    "Switzerland",
+    "Swiss Confederation"
+  ],
+  "syria": [
+    "Syria",
+    "Syrian Arab Republic"
+  ],
+  "taiwan": [
+    "Taiwan",
+    "Republic of China"
+  ],
+  "tajikistan": [
+    "Tajikistan",
+    "Republic of Tajikistan"
+  ],
+  "tanzania": [
+    "Tanzania",
+    "United Republic of Tanzania"
+  ],
+  "thailand": [
+    "Thailand",
+    "Kingdom of Thailand"
+  ],
+  "timor-leste": [
+    "Timor-Leste",
+    "Timor Leste",
+    "Democratic Republic of Timor-Leste",
+    "Democratic Republic of Timor Leste"
+  ],
+  "togo": [
+    "Togo",
+    "Togolese Republic"
+  ],
+  "tonga": [
+    "Tonga",
+    "Kingdom of Tonga"
+  ],
+  "trinidad-and-tobago": [
+    "Trinidad and Tobago",
+    "Republic of Trinidad and Tobago"
+  ],
+  "tunisia": [
+    "Tunisia",
+    "Republic of Tunisia"
+  ],
+  "turkey": [
+    "Turkey",
+    "Republic of Turkey"
+  ],
+  "turkmenistan": [
+    "Turkmenistan"
+  ],
+  "tuvalu": [
+    "Tuvalu"
+  ],
+  "uganda": [
+    "Uganda",
+    "Republic of Uganda"
+  ],
+  "ukraine": [
+    "Ukraine"
+  ],
+  "united-arab-emirates": [
+    "United Arab Emirates",
+    "UAE"
+  ],
+  "united-kingdom": [
+    "United Kingdom",
+    "United Kingdom of Great Britain and Northern Ireland"
+  ],
+  "united-states": [
+    "United States",
+    "United States of America",
+    "US",
+    "USA"
+  ],
+  "uruguay": [
+    "Uruguay",
+    "Oriental Republic of Uruguay"
+  ],
+  "uzbekistan": [
+    "Uzbekistan",
+    "Republic of Uzbekistan"
+  ],
+  "vanuatu": [
+    "Vanuatu",
+    "Republic of Vanuatu"
+  ],
+  "venezuela": [
+    "Venezuela",
+    "Bolivarian Republic of Venezuela",
+    "Republic of Venezuela"
+  ],
+  "vietnam": [
+    "Vietnam",
+    "Socialist Republic of Vietnam"
+  ],
+  "yemen": [
+    "Yemen",
+    "Republic of Yemen"
+  ],
+  "zambia": [
+    "Zambia",
+    "Republic of Zambia"
+  ],
+  "zimbabwe": [
+    "Zimbabwe",
+    "Republic of Zimbabwe"
+  ]
+}
