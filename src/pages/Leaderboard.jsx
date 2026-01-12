@@ -40,15 +40,27 @@ export default function Leaderboard() {
       <div className="content-card leaderboard-card" style={{ maxWidth:600, width:'90%' }}>
         <h1 style={{ textAlign:'center' }}>Leaderboard</h1>
 
-        <div style={{ display:'flex', gap:'1rem', justifyContent:'center', marginBottom:16 }}>
+        <div style={{ display:'flex', gap:'0.5rem', justifyContent:'center', marginBottom:16, flexWrap:'wrap' }}>
           <button
             className={`btn btn-solo${mode==='solo'?' active':''}`}
             onClick={()=>{ setMode('solo'); setPage(1) }}
-          >Solo</button>
+          >Solo Classic</button>
+          <button
+            className={`btn${mode==='blindfold'?' active':''}`}
+            style={{
+              background: mode === 'blindfold' ? '#7b1fa2' : '#9c27b0',
+              color: '#fff',
+              border: 'none',
+              padding: '0.5rem 1rem',
+              borderRadius: '0.25rem',
+              cursor: 'pointer'
+            }}
+            onClick={()=>{ setMode('blindfold'); setPage(1) }}
+          >Solo Blindfold</button>
           <button
             className={`btn btn-duel${mode==='duel'?' active':''}`}
             onClick={()=>{ setMode('duel'); setPage(1) }}
-          >Duel</button>
+          >Duel Classic</button>
         </div>
 
         {loading && <p style={{ textAlign:'center' }}>Loading…</p>}
@@ -72,14 +84,23 @@ export default function Leaderboard() {
                   <span>{e.username}</span>
                 </div>
                 <div style={{ textAlign:'right' }}>
-                  {mode==='solo' ? (
+                  {mode==='solo' && (
                     <>
                       <div>Best: {(e.bestsoloscore ?? 0).toFixed(2)}</div>
                       <div style={{ fontSize:'0.85em', color:'#666' }}>
                         Last: {(e.lastbestsoloscore ?? 0).toFixed(2)}
                       </div>
                     </>
-                  ) : (
+                  )}
+                  {mode==='blindfold' && (
+                    <>
+                      <div>Best: {(e.bestblindfoldscore ?? 0)}</div>
+                      <div style={{ fontSize:'0.85em', color:'#666' }}>
+                        Last: {(e.lastbestblindfoldscore ?? 0)}
+                      </div>
+                    </>
+                  )}
+                  {mode==='duel' && (
                     <div>Wins: {(e.duelvictories ?? 0)}</div>
                   )}
                 </div>

@@ -4,6 +4,7 @@ import '../index.css'
 import { useUser } from '../contexts/UserContext'
 import { useSocket } from '../contexts/SocketContext'
 import DuelModal from '../components/DuelModal'
+import SoloModeModal from '../components/SoloModeModal'
 
 export default function Home() {
   const { user } = useUser() // get user info from context
@@ -13,6 +14,7 @@ export default function Home() {
   const [onlineCount, setOnlineCount] = React.useState(0)
   const [onlineUsersList, setOnlineUsersList] = useState([])
   const [showModal, setShowModal] = useState(false)
+  const [showSoloModal, setShowSoloModal] = useState(false)
   const [selectedOpponent, setSelectedOpponent] = useState(null)
 
   useEffect(() => {
@@ -63,7 +65,7 @@ export default function Home() {
             </button>
             <button
               className="btn btn-solo"
-              onClick={() => navigate('/solo')}
+              onClick={() => setShowSoloModal(true)}
             >
               <span role="img" aria-label="solo">👤</span> Solo
             </button>
@@ -77,6 +79,10 @@ export default function Home() {
         </div>
 
         {/* --- MODALS --- */}
+        {showSoloModal && (
+          <SoloModeModal onClose={() => setShowSoloModal(false)} />
+        )}
+
         {showModal && (
           <DuelModal
             users={onlineUsersList.filter(u => u.socketId !== socket.id)}

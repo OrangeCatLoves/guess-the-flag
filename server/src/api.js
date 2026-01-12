@@ -157,4 +157,28 @@ router.get('/leaderboard/duel', async (req, res) => {
   }
 })
 
+// GET /api/leaderboard/blindfold?page=N
+router.get('/leaderboard/blindfold', async (req, res) => {
+  const page  = Math.max(parseInt(req.query.page, 10) || 1, 1)
+  const limit = 50, offset = (page - 1) * limit
+
+  try {
+    const totalRes = await db.query(`SELECT COUNT(*) FROM users`)
+    const total = parseInt(totalRes.rows[0].count, 10)
+
+    const { rows: entries } = await db.query(
+      `SELECT username, bestblindfoldscore, lastbestblindfoldscore
+         FROM users
+        ORDER BY bestblindfoldscore DESC
+        LIMIT $1 OFFSET $2`,
+      [limit, offset]
+    )
+
+    res.json({ page, total, entries })
+  } catch (err) {
+    console.error('Blindfold leaderboard error', err)
+    res.status(500).json({ error: 'Could not load blindfold leaderboard' })
+  }
+})
+
 module.exports = router;

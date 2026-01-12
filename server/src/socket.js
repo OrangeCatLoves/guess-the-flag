@@ -1,7 +1,8 @@
 // src/socket.js
-const { Server }                = require('socket.io')
-const { registerDuelHandlers } = require('./duelSocket')
-const { registerSoloHandlers } = require('./soloSocket')
+const { Server }                    = require('socket.io')
+const { registerDuelHandlers }      = require('./duelSocket')
+const { registerSoloHandlers }      = require('./soloSocket')
+const { registerBlindfoldfHandlers } = require('./soloBlindfoldfSocket')
 
 function initSocket(server) {
   // Build an allow-list from the env var
@@ -25,9 +26,10 @@ function initSocket(server) {
     }
   });
 
-  // wire up duel and solo modes
+  // wire up all game modes
   registerDuelHandlers(io)
   registerSoloHandlers(io)
+  registerBlindfoldfHandlers(io)
 
   return io
 }

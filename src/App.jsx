@@ -5,6 +5,8 @@ import Login from './pages/Login'
 import DuelResults from './pages/DuelResults'
 import SoloPlay from './pages/SoloPlay'
 import SoloResults from './pages/SoloResults'
+import SoloBlindfoldfPlay from './pages/SoloBlindfoldfPlay'
+import SoloBlindfoldfResults from './pages/SoloBlindfoldfResults'
 import Leaderboard from './pages/Leaderboard'
 import GlobalModals from './components/GlobalModals'
 
@@ -18,7 +20,10 @@ export default function App() {
         <Route path="/play" element={<DuelPlay />} />
         <Route path="/results" element={<DuelResults />} />
         <Route path="/solo" element={<SoloPlay />} />
+        <Route path="/solo/classic" element={<SoloPlay />} />
         <Route path="/solo-results" element={<SoloResults />} />
+        <Route path="/solo/blindfold" element={<SoloBlindfoldfPlay />} />
+        <Route path="/solo/blindfold-results" element={<SoloBlindfoldfResults />} />
         <Route path="/leaderboard" element={<Leaderboard />} />
       </Routes>
     </>
