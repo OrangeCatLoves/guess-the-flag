@@ -229,15 +229,16 @@ export default function SoloBlindfoldfPlay() {
     }
   }
 
-  // Calculate grid section position
+  // Calculate grid section position with slight overlap to prevent sub-pixel gaps
   const getSectionPosition = (index) => {
     const row = Math.floor(index / 4)
     const col = index % 4
+    // Add 1px overlap on right and bottom edges to prevent gaps from browser rounding
     return {
       top: `${row * 50}%`,
       left: `${col * 25}%`,
-      width: '25%',
-      height: '50%',
+      width: col < 3 ? 'calc(25% + 1px)' : '25%',
+      height: row < 1 ? 'calc(50% + 1px)' : '50%',
       borderRight: col < 3 ? '1px solid rgba(255,255,255,0.1)' : 'none',
       borderBottom: row < 1 ? '1px solid rgba(255,255,255,0.1)' : 'none'
     }
