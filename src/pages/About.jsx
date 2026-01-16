@@ -89,7 +89,8 @@ export default function About() {
             <ul style={{ lineHeight: '1.8', color: '#444' }}>
               <li>
                 <strong>Solo Mode:</strong> Race against the clock to identify as many flags
-                as possible in 180 seconds. Build streaks for bonus points and use hints when stuck.
+                as possible. Time limits vary by category (30 seconds to 3 minutes). Build
+                streaks for bonus points and use hints when stuck.
               </li>
               <li>
                 <strong>Blindfold Mode:</strong> A unique challenge where flags start completely

@@ -197,8 +197,18 @@ export default function Login() {
           )}
         </div>
 
+        {/* Learn More Links */}
+        <div style={{ marginTop: '1.5rem', display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <Link to="/how-to-play" className="btn" style={{ background: '#9c27b0', fontSize: '0.9rem', padding: '0.5rem 1rem' }}>
+            How to Play
+          </Link>
+          <Link to="/about" className="btn" style={{ background: '#2196f3', fontSize: '0.9rem', padding: '0.5rem 1rem' }}>
+            About
+          </Link>
+        </div>
+
         {/* Legal Links */}
-        <p style={{ marginTop: '1.5rem', fontSize: '0.85rem', color: '#666' }}>
+        <p style={{ marginTop: '1rem', fontSize: '0.85rem', color: '#666' }}>
           By using GuessTheFlag, you agree to our{' '}
           <Link to="/terms" style={{ color: '#1976d2' }}>Terms of Service</Link>
           {' '}and{' '}

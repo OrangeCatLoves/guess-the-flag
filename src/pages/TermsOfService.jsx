@@ -3,6 +3,7 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import AdPlaceholder from '../components/AdPlaceholder'
 
 export default function TermsOfService() {
   const navigate = useNavigate()
@@ -136,6 +137,9 @@ export default function TermsOfService() {
             <strong>weibin265@gmail.com</strong>
           </p>
         </section>
+
+        {/* Ad Zone */}
+        <AdPlaceholder size="leaderboard" id="terms-ad" />
 
         </div>
       </main>

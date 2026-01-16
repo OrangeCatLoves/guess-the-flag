@@ -164,10 +164,11 @@ export default function HowToPlay() {
             Solo Mode
           </h2>
           <p style={{ lineHeight: '1.7', color: '#444' }}>
-            In Solo Mode, you have <strong>180 seconds</strong> to identify as many flags as possible.
-            Flags appear one at a time, and you must type the correct country, territory, or region
-            name to score points. The faster you answer and the longer your streak, the more points
-            you earn.
+            In Solo Mode, you race against the clock to identify as many flags as possible.
+            Time limits vary by category: <strong>3 minutes</strong> for Country Flags,{' '}
+            <strong>45 seconds</strong> for European Regional, and <strong>30 seconds</strong> for
+            Territories, US States, and Japanese Prefectures. Flags appear one at a time, and you
+            must type the correct name to score points. Build streaks for bonus multipliers!
           </p>
 
           <h3 style={{ color: '#333', marginTop: '25px' }}>The Solo Game Interface</h3>

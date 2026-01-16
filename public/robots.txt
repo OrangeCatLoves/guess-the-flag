@@ -1,0 +1,6 @@
+# Robots.txt for GuessTheFlag
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://guesstheflag.net/sitemap.xml

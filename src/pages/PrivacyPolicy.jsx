@@ -3,6 +3,7 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import AdPlaceholder from '../components/AdPlaceholder'
 
 export default function PrivacyPolicy() {
   const navigate = useNavigate()
@@ -140,6 +141,9 @@ export default function PrivacyPolicy() {
             <strong>weibin265@gmail.com</strong>
           </p>
         </section>
+
+        {/* Ad Zone */}
+        <AdPlaceholder size="leaderboard" id="privacy-ad" />
 
         </div>
       </main>

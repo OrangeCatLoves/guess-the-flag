@@ -3,6 +3,7 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import AdPlaceholder from '../components/AdPlaceholder'
 
 export default function Contact() {
   const navigate = useNavigate()
@@ -64,6 +65,9 @@ export default function Contact() {
             <li>Any error messages you saw</li>
           </ul>
         </section>
+
+        {/* Ad Zone */}
+        <AdPlaceholder size="leaderboard" id="contact-ad" />
 
         </div>
       </main>
