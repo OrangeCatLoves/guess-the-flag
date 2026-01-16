@@ -319,8 +319,8 @@ async function endSolo(sessionId, io) {
     try {
       await db.query(
         `UPDATE users
-            SET lastbestsoloscore = $1,
-                bestsoloscore     = GREATEST(bestsoloscore, $1)
+            SET last_best_solo_score = $1,
+                best_solo_score      = GREATEST(best_solo_score, $1)
           WHERE id = $2`,
         [sess.score, uid]
       )

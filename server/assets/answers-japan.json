@@ -1,0 +1,243 @@
+{
+  "hokkaido": [
+    "Hokkaido",
+    "Hokkaidō",
+    "北海道"
+  ],
+  "aomori": [
+    "Aomori",
+    "青森",
+    "青森県"
+  ],
+  "iwate": [
+    "Iwate",
+    "岩手",
+    "岩手県"
+  ],
+  "miyagi": [
+    "Miyagi",
+    "宮城",
+    "宮城県"
+  ],
+  "akita": [
+    "Akita",
+    "秋田",
+    "秋田県"
+  ],
+  "yamagata": [
+    "Yamagata",
+    "山形",
+    "山形県"
+  ],
+  "fukushima": [
+    "Fukushima",
+    "福島",
+    "福島県"
+  ],
+  "ibaraki": [
+    "Ibaraki",
+    "茨城",
+    "茨城県"
+  ],
+  "tochigi": [
+    "Tochigi",
+    "栃木",
+    "栃木県"
+  ],
+  "gunma": [
+    "Gunma",
+    "群馬",
+    "群馬県"
+  ],
+  "saitama": [
+    "Saitama",
+    "埼玉",
+    "埼玉県"
+  ],
+  "chiba": [
+    "Chiba",
+    "千葉",
+    "千葉県"
+  ],
+  "tokyo": [
+    "Tokyo",
+    "Tōkyō",
+    "東京",
+    "東京都"
+  ],
+  "kanagawa": [
+    "Kanagawa",
+    "神奈川",
+    "神奈川県"
+  ],
+  "niigata": [
+    "Niigata",
+    "新潟",
+    "新潟県"
+  ],
+  "toyama": [
+    "Toyama",
+    "富山",
+    "富山県"
+  ],
+  "ishikawa": [
+    "Ishikawa",
+    "石川",
+    "石川県"
+  ],
+  "fukui": [
+    "Fukui",
+    "福井",
+    "福井県"
+  ],
+  "yamanashi": [
+    "Yamanashi",
+    "山梨",
+    "山梨県"
+  ],
+  "nagano": [
+    "Nagano",
+    "長野",
+    "長野県"
+  ],
+  "gifu": [
+    "Gifu",
+    "岐阜",
+    "岐阜県"
+  ],
+  "shizuoka": [
+    "Shizuoka",
+    "静岡",
+    "静岡県"
+  ],
+  "aichi": [
+    "Aichi",
+    "愛知",
+    "愛知県"
+  ],
+  "mie": [
+    "Mie",
+    "三重",
+    "三重県"
+  ],
+  "shiga": [
+    "Shiga",
+    "滋賀",
+    "滋賀県"
+  ],
+  "kyoto": [
+    "Kyoto",
+    "Kyōto",
+    "京都",
+    "京都府"
+  ],
+  "osaka": [
+    "Osaka",
+    "Ōsaka",
+    "大阪",
+    "大阪府"
+  ],
+  "hyogo": [
+    "Hyogo",
+    "Hyōgo",
+    "兵庫",
+    "兵庫県"
+  ],
+  "nara": [
+    "Nara",
+    "奈良",
+    "奈良県"
+  ],
+  "wakayama": [
+    "Wakayama",
+    "和歌山",
+    "和歌山県"
+  ],
+  "tottori": [
+    "Tottori",
+    "鳥取",
+    "鳥取県"
+  ],
+  "shimane": [
+    "Shimane",
+    "島根",
+    "島根県"
+  ],
+  "okayama": [
+    "Okayama",
+    "岡山",
+    "岡山県"
+  ],
+  "hiroshima": [
+    "Hiroshima",
+    "広島",
+    "広島県"
+  ],
+  "yamaguchi": [
+    "Yamaguchi",
+    "山口",
+    "山口県"
+  ],
+  "tokushima": [
+    "Tokushima",
+    "徳島",
+    "徳島県"
+  ],
+  "kagawa": [
+    "Kagawa",
+    "香川",
+    "香川県"
+  ],
+  "ehime": [
+    "Ehime",
+    "愛媛",
+    "愛媛県"
+  ],
+  "kochi": [
+    "Kochi",
+    "Kōchi",
+    "高知",
+    "高知県"
+  ],
+  "fukuoka": [
+    "Fukuoka",
+    "福岡",
+    "福岡県"
+  ],
+  "saga": [
+    "Saga",
+    "佐賀",
+    "佐賀県"
+  ],
+  "nagasaki": [
+    "Nagasaki",
+    "長崎",
+    "長崎県"
+  ],
+  "kumamoto": [
+    "Kumamoto",
+    "熊本",
+    "熊本県"
+  ],
+  "oita": [
+    "Oita",
+    "Ōita",
+    "大分",
+    "大分県"
+  ],
+  "miyazaki": [
+    "Miyazaki",
+    "宮崎",
+    "宮崎県"
+  ],
+  "kagoshima": [
+    "Kagoshima",
+    "鹿児島",
+    "鹿児島県"
+  ],
+  "okinawa": [
+    "Okinawa",
+    "沖縄",
+    "沖縄県"
+  ]
+}

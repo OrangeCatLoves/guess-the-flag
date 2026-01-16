@@ -119,9 +119,9 @@ router.get('/leaderboard/solo', async (req, res) => {
 
     // 2) page of entries
     const { rows: entries } = await db.query(
-      `SELECT username, bestsoloscore, lastbestsoloscore
+      `SELECT username, best_solo_score, last_best_solo_score
          FROM users
-        ORDER BY bestsoloscore DESC
+        ORDER BY best_solo_score DESC
         LIMIT $1 OFFSET $2`,
       [limit, offset]
     )
@@ -143,9 +143,9 @@ router.get('/leaderboard/duel', async (req, res) => {
     const total = parseInt(totalRes.rows[0].count, 10)
 
     const { rows: entries } = await db.query(
-      `SELECT username, duelvictories
+      `SELECT username, duel_victories, duel_games_played
          FROM users
-        ORDER BY duelvictories DESC
+        ORDER BY duel_victories DESC
         LIMIT $1 OFFSET $2`,
       [limit, offset]
     )
@@ -167,9 +167,9 @@ router.get('/leaderboard/blindfold', async (req, res) => {
     const total = parseInt(totalRes.rows[0].count, 10)
 
     const { rows: entries } = await db.query(
-      `SELECT username, bestblindfoldscore, lastbestblindfoldscore
+      `SELECT username, best_blindfold_score, last_best_blindfold_score
          FROM users
-        ORDER BY bestblindfoldscore DESC
+        ORDER BY best_blindfold_score DESC
         LIMIT $1 OFFSET $2`,
       [limit, offset]
     )
@@ -178,6 +178,184 @@ router.get('/leaderboard/blindfold', async (req, res) => {
   } catch (err) {
     console.error('Blindfold leaderboard error', err)
     res.status(500).json({ error: 'Could not load blindfold leaderboard' })
+  }
+})
+
+// GET /api/leaderboard/territories?page=N
+router.get('/leaderboard/territories', async (req, res) => {
+  const page = Math.max(parseInt(req.query.page, 10) || 1, 1)
+  const limit = 50, offset = (page - 1) * limit
+
+  try {
+    const totalRes = await db.query(`SELECT COUNT(*) FROM users`)
+    const total = parseInt(totalRes.rows[0].count, 10)
+
+    const { rows: entries } = await db.query(
+      `SELECT username, best_territories_score, last_best_territories_score
+         FROM users
+        ORDER BY best_territories_score DESC
+        LIMIT $1 OFFSET $2`,
+      [limit, offset]
+    )
+
+    res.json({ page, total, entries })
+  } catch (err) {
+    console.error('Territories leaderboard error', err)
+    res.status(500).json({ error: 'Could not load territories leaderboard' })
+  }
+})
+
+// GET /api/leaderboard/japan?page=N
+router.get('/leaderboard/japan', async (req, res) => {
+  const page = Math.max(parseInt(req.query.page, 10) || 1, 1)
+  const limit = 50, offset = (page - 1) * limit
+
+  try {
+    const totalRes = await db.query(`SELECT COUNT(*) FROM users`)
+    const total = parseInt(totalRes.rows[0].count, 10)
+
+    const { rows: entries } = await db.query(
+      `SELECT username, best_japan_score, last_best_japan_score
+         FROM users
+        ORDER BY best_japan_score DESC
+        LIMIT $1 OFFSET $2`,
+      [limit, offset]
+    )
+
+    res.json({ page, total, entries })
+  } catch (err) {
+    console.error('Japan leaderboard error', err)
+    res.status(500).json({ error: 'Could not load japan leaderboard' })
+  }
+})
+
+// GET /api/leaderboard/us-states?page=N
+router.get('/leaderboard/us-states', async (req, res) => {
+  const page = Math.max(parseInt(req.query.page, 10) || 1, 1)
+  const limit = 50, offset = (page - 1) * limit
+
+  try {
+    const totalRes = await db.query(`SELECT COUNT(*) FROM users`)
+    const total = parseInt(totalRes.rows[0].count, 10)
+
+    const { rows: entries } = await db.query(
+      `SELECT username, best_us_states_score, last_best_us_states_score
+         FROM users
+        ORDER BY best_us_states_score DESC
+        LIMIT $1 OFFSET $2`,
+      [limit, offset]
+    )
+
+    res.json({ page, total, entries })
+  } catch (err) {
+    console.error('US States leaderboard error', err)
+    res.status(500).json({ error: 'Could not load us-states leaderboard' })
+  }
+})
+
+// GET /api/leaderboard/european?page=N
+router.get('/leaderboard/european', async (req, res) => {
+  const page = Math.max(parseInt(req.query.page, 10) || 1, 1)
+  const limit = 50, offset = (page - 1) * limit
+
+  try {
+    const totalRes = await db.query(`SELECT COUNT(*) FROM users`)
+    const total = parseInt(totalRes.rows[0].count, 10)
+
+    const { rows: entries } = await db.query(
+      `SELECT username, best_european_score, last_best_european_score
+         FROM users
+        ORDER BY best_european_score DESC
+        LIMIT $1 OFFSET $2`,
+      [limit, offset]
+    )
+
+    res.json({ page, total, entries })
+  } catch (err) {
+    console.error('European leaderboard error', err)
+    res.status(500).json({ error: 'Could not load european leaderboard' })
+  }
+})
+
+// GET /api/leaderboard/unified?page=N
+// Unified leaderboard: raw sum of all solo genres + blindfold + normalized duel
+// Duel is normalized to contribute ~20-25% of total score for active players
+router.get('/leaderboard/unified', async (req, res) => {
+  const page = Math.max(parseInt(req.query.page, 10) || 1, 1)
+  const limit = 50, offset = (page - 1) * limit
+
+  try {
+    // Duel normalization: capped at 100 wins, multiplied by win rate
+    // Multiplier of 35000 makes duel ~20-25% of total for active players
+    const DUEL_CAP = 100
+    const DUEL_MULTIPLIER = 35000
+
+    const totalRes = await db.query(`SELECT COUNT(*) FROM users`)
+    const total = parseInt(totalRes.rows[0].count, 10)
+
+    // Fetch all user scores
+    const { rows: users } = await db.query(`
+      SELECT
+        username,
+        duel_victories,
+        duel_games_played,
+        best_solo_score,
+        best_blindfold_score,
+        best_territories_score,
+        best_japan_score,
+        best_us_states_score,
+        best_european_score
+      FROM users
+    `)
+
+    // Calculate unified score for each user
+    const scoredUsers = users.map(user => {
+      // Duel score: (capped victories / cap) * win rate * multiplier
+      const victories = user.duel_victories || 0
+      const gamesPlayed = user.duel_games_played || 0
+      const winRate = gamesPlayed > 0 ? victories / gamesPlayed : 0
+      const cappedVictories = Math.min(victories, DUEL_CAP)
+      const duelScore = (cappedVictories / DUEL_CAP) * winRate * DUEL_MULTIPLIER
+
+      // Solo scores (raw addition - time limits already proportional to flag counts)
+      const soloCountries = user.best_solo_score || 0
+      const soloTerritories = user.best_territories_score || 0
+      const soloJapan = user.best_japan_score || 0
+      const soloUSStates = user.best_us_states_score || 0
+      const soloEuropean = user.best_european_score || 0
+
+      // Blindfold score (raw)
+      const blindfoldScore = user.best_blindfold_score || 0
+
+      // Unified score: raw sum of all modes
+      const unifiedScore = soloCountries + soloTerritories + soloJapan +
+                          soloUSStates + soloEuropean + blindfoldScore + duelScore
+
+      return {
+        username: user.username,
+        unified_score: Math.round(unifiedScore * 100) / 100,
+        duel_victories: victories,
+        duel_games_played: gamesPlayed,
+        win_rate: gamesPlayed > 0 ? Math.round(winRate * 100) : 0,
+        best_solo_score: soloCountries,
+        best_blindfold_score: blindfoldScore,
+        best_territories_score: soloTerritories,
+        best_japan_score: soloJapan,
+        best_us_states_score: soloUSStates,
+        best_european_score: soloEuropean
+      }
+    })
+
+    // Sort by unified score descending
+    scoredUsers.sort((a, b) => b.unified_score - a.unified_score)
+
+    // Paginate
+    const entries = scoredUsers.slice(offset, offset + limit)
+
+    res.json({ page, total, entries })
+  } catch (err) {
+    console.error('Unified leaderboard error', err)
+    res.status(500).json({ error: 'Could not load unified leaderboard' })
   }
 })
 

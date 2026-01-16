@@ -339,8 +339,8 @@ function registerBlindfoldfHandlers(io) {
         if (Number.isInteger(uid)) {
           await db.query(
             `UPDATE users
-             SET bestblindfoldscore = GREATEST(bestblindfoldscore, $1),
-                 lastbestblindfoldscore = $1
+             SET best_blindfold_score = GREATEST(best_blindfold_score, $1),
+                 last_best_blindfold_score = $1
              WHERE id = $2`,
             [session.score, uid]
           )

@@ -1,8 +1,9 @@
 // src/socket.js
 const { Server }                    = require('socket.io')
-const { registerDuelHandlers }      = require('./duelSocket')
-const { registerSoloHandlers }      = require('./soloSocket')
+const { registerDuelHandlers }       = require('./duelSocket')
+const { registerSoloHandlers }       = require('./soloSocket')
 const { registerBlindfoldfHandlers } = require('./soloBlindfoldfSocket')
+const { registerSoloGenreHandlers }  = require('./soloGenreSocket')
 
 function initSocket(server) {
   // Build an allow-list from the env var
@@ -30,6 +31,7 @@ function initSocket(server) {
   registerDuelHandlers(io)
   registerSoloHandlers(io)
   registerBlindfoldfHandlers(io)
+  registerSoloGenreHandlers(io)
 
   return io
 }

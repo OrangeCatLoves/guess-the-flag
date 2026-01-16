@@ -56,31 +56,45 @@ function registerDuelHandlers(io) {
         `${userA.username}=${scoreA}, ${userB.username}=${scoreB}`
       )
 
-      // pick winner + bump tally only for signed users
+      // Increment duel_games_played for both players (for win rate calculation)
+      const uidA = parseInt(userA.userId, 10)
+      const uidB = parseInt(userB.userId, 10)
+      if (!userA.guest && Number.isInteger(uidA)) {
+        await db.query(
+          `UPDATE users SET duel_games_played = duel_games_played + 1 WHERE id = $1`,
+          [uidA]
+        )
+      }
+      if (!userB.guest && Number.isInteger(uidB)) {
+        await db.query(
+          `UPDATE users SET duel_games_played = duel_games_played + 1 WHERE id = $1`,
+          [uidB]
+        )
+      }
+
+      // pick winner + bump victory tally only for signed users
       if (scoreA > scoreB) {
         console.log(`[DUEL] ${userA.username} (id=${userA.userId}) won`)
-        const uidA = parseInt(userA.userId, 10)
         if (!userA.guest && Number.isInteger(uidA)) {
           await db.query(
-            `UPDATE users SET duelvictories = duelvictories + 1 WHERE id = $1`,
+            `UPDATE users SET duel_victories = duel_victories + 1 WHERE id = $1`,
             [uidA]
           )
         } else {
-          console.log(`[DUEL] skipping DB update for guest/invalid-id`)
+          console.log(`[DUEL] skipping victory update for guest/invalid-id`)
         }
       } else if (scoreB > scoreA) {
         console.log(`[DUEL] ${userB.username} (id=${userB.userId}) won`)
-        const uidB = parseInt(userB.userId, 10)
         if (!userB.guest && Number.isInteger(uidB)) {
           await db.query(
-            `UPDATE users SET duelvictories = duelvictories + 1 WHERE id = $1`,
+            `UPDATE users SET duel_victories = duel_victories + 1 WHERE id = $1`,
             [uidB]
           )
         } else {
-          console.log(`[DUEL] skipping DB update for guest/invalid-id`)
+          console.log(`[DUEL] skipping victory update for guest/invalid-id`)
         }
       } else {
-        console.log(`[DUEL] Tie: no update`)
+        console.log(`[DUEL] Tie: no victory update`)
       }
 
     } catch (err) {
@@ -175,10 +189,10 @@ function registerDuelHandlers(io) {
       if (!guest) {
         try {
           const { rows } = await db.query(
-            'SELECT duelvictories FROM users WHERE id=$1',
+            'SELECT duel_victories FROM users WHERE id=$1',
             [userId]
           )
-          wins = rows[0]?.duelvictories || 0
+          wins = rows[0]?.duel_victories || 0
         } catch (err) {
           console.error('Failed to fetch duel victories for user', userId, err.message)
           // Continue with wins = 0, don't crash the server
@@ -187,7 +201,7 @@ function registerDuelHandlers(io) {
       onlineUsers.set(socket.id, {
         socketId: socket.id,
         userId, username, guest,
-        duelvictories: wins
+        duel_victories: wins
       })
       broadcastOnlineUsers()
     })
@@ -200,7 +214,7 @@ function registerDuelHandlers(io) {
         socketId:      socket.id,
         username:      sender.username,
         guest:         sender.guest,
-        duelvictories: sender.duelvictories
+        duel_victories: sender.duel_victories
       })
     })
 

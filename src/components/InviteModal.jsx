@@ -5,7 +5,7 @@ export default function InviteModal({
   onAccept,
   onReject
 }) {
-  const { username, guest, duelvictories } = invitation;
+  const { username, guest, duel_victories } = invitation;
   return (
     <div style={{
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
@@ -19,7 +19,7 @@ export default function InviteModal({
         textAlign: 'center'
       }}>
         <p style={{ fontSize: '1.125rem', marginBottom: '1rem' }}>
-          {username}{guest ? ' (Guest)' : ''} would like to duel with you! 🏆 {duelvictories}
+          {username}{guest ? ' (Guest)' : ''} would like to duel with you! 🏆 {duel_victories}
         </p>
         <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem' }}>
           <button onClick={onAccept} style={buttonStyle}>Accept</button>

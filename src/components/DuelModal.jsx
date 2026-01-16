@@ -44,7 +44,7 @@ export default function DuelModal({
                 }}
               >
                 <span>{u.username} {u.guest && '(Guest)'}</span>
-                <span>🏆 {u.duelvictories}</span>
+                <span>🏆 {u.duel_victories}</span>
               </div>
             );
           })}

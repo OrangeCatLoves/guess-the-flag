@@ -1,14 +1,18 @@
 // src/pages/TermsOfService.jsx
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
+import Header from '../components/Header'
+import Footer from '../components/Footer'
 
 export default function TermsOfService() {
   const navigate = useNavigate()
   const lastUpdated = 'January 2026'
 
   return (
-    <div className="app-container">
-      <div className="content-card" style={{ textAlign: 'left', maxWidth: '700px' }}>
+    <div className="page-container">
+      <Header />
+      <main className="page-content">
+        <div className="content-card" style={{ textAlign: 'left', maxWidth: '700px', margin: '0 auto' }}>
         <h1 style={{ textAlign: 'center', marginBottom: '0.5rem' }}>Terms of Service</h1>
         <p style={{ textAlign: 'center', color: '#666', marginBottom: '2rem' }}>
           Last updated: {lastUpdated}
@@ -133,12 +137,9 @@ export default function TermsOfService() {
           </p>
         </section>
 
-        <div style={{ textAlign: 'center', marginTop: '2rem' }}>
-          <button className="btn btn-back" onClick={() => navigate(-1)}>
-            Go Back
-          </button>
         </div>
-      </div>
+      </main>
+      <Footer />
     </div>
   )
 }

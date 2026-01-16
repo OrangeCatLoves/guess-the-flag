@@ -2,16 +2,88 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
 
+// Mode configurations
+const MODES = [
+  {
+    id: 'countries',
+    name: 'Country Flags',
+    description: 'Guess flags of 195 countries. Build streaks for bonus points!',
+    time: '3:00',
+    emoji: '🌍',
+    route: '/solo/countries',
+    borderColor: '#4CAF50',
+    bgColor: '#f0fff0',
+    hoverBg: '#d4f5d4',
+    textColor: '#2e7d32'
+  },
+  {
+    id: 'territories',
+    name: 'Territories',
+    description: '55 territories and dependencies from around the world.',
+    time: '0:30',
+    emoji: '🏝️',
+    route: '/solo/territories',
+    borderColor: '#9c27b0',
+    bgColor: '#faf0ff',
+    hoverBg: '#f0d4ff',
+    textColor: '#7b1fa2'
+  },
+  {
+    id: 'japan',
+    name: 'Japanese Prefectures',
+    description: 'Guess flags of all 47 Japanese prefectures.',
+    time: '0:30',
+    emoji: '🗾',
+    route: '/solo/japan',
+    borderColor: '#e91e63',
+    bgColor: '#fce4ec',
+    hoverBg: '#f8bbd9',
+    textColor: '#c2185b'
+  },
+  {
+    id: 'us-states',
+    name: 'US State Flags',
+    description: 'Guess flags of all 50 US states. From Alabama to Wyoming!',
+    time: '0:30',
+    emoji: '🇺🇸',
+    route: '/solo/us-states',
+    borderColor: '#1976d2',
+    bgColor: '#e3f2fd',
+    hoverBg: '#bbdefb',
+    textColor: '#0d47a1'
+  },
+  {
+    id: 'european',
+    name: 'European Regional',
+    description: 'Guess flags of 86 European regions across 9 countries!',
+    time: '0:45',
+    emoji: '🇪🇺',
+    route: '/solo/european',
+    borderColor: '#ffc107',
+    bgColor: '#fffde7',
+    hoverBg: '#fff9c4',
+    textColor: '#f57f17'
+  },
+  {
+    id: 'blindfold',
+    name: 'Blindfold',
+    description: 'Flag starts hidden. Wrong guesses reveal sections. High risk, high reward!',
+    time: '3:00',
+    emoji: '🙈',
+    route: '/solo/blindfold',
+    borderColor: '#ff9800',
+    bgColor: '#fff8e1',
+    hoverBg: '#ffecb3',
+    textColor: '#e65100'
+  }
+]
+
 export default function SoloModeModal({ onClose }) {
   const navigate = useNavigate()
 
-  const handleModeSelect = (mode) => {
+  const handleModeSelect = (route) => {
     onClose()
-    if (mode === 'classic') {
-      navigate('/solo/classic')
-    } else {
-      navigate('/solo/blindfold')
-    }
+    navigate(route)
   }
 
   return (
@@ -35,7 +107,9 @@ export default function SoloModeModal({ onClose }) {
           borderRadius: '0.75rem',
           padding: '2rem',
           width: '90%',
-          maxWidth: 420,
+          maxWidth: 500,
+          maxHeight: '90vh',
+          overflowY: 'auto',
           boxSizing: 'border-box',
           textAlign: 'center'
         }}
@@ -44,74 +118,59 @@ export default function SoloModeModal({ onClose }) {
           Select Solo Mode
         </h3>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          {/* Classic Mode */}
-          <button
-            onClick={() => handleModeSelect('classic')}
-            style={{
-              padding: '1.25rem 1rem',
-              border: '2px solid #4CAF50',
-              borderRadius: '0.5rem',
-              background: '#f0fff0',
-              cursor: 'pointer',
-              textAlign: 'left',
-              transition: 'all 0.2s ease'
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.background = '#d4f5d4'
-              e.currentTarget.style.transform = 'scale(1.02)'
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.background = '#f0fff0'
-              e.currentTarget.style.transform = 'scale(1)'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <span style={{ fontSize: '1.75rem' }}>🎯</span>
-              <div>
-                <div style={{ fontWeight: 'bold', fontSize: '1.1rem', color: '#2e7d32' }}>
-                  Classic
-                </div>
-                <div style={{ fontSize: '0.85rem', color: '#555', marginTop: '0.25rem' }}>
-                  Guess flags with hints available. Build streaks for bonus points!
-                </div>
-              </div>
-            </div>
-          </button>
-
-          {/* Blindfold Mode */}
-          <button
-            onClick={() => handleModeSelect('blindfold')}
-            style={{
-              padding: '1.25rem 1rem',
-              border: '2px solid #9c27b0',
-              borderRadius: '0.5rem',
-              background: '#faf0ff',
-              cursor: 'pointer',
-              textAlign: 'left',
-              transition: 'all 0.2s ease'
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.background = '#f0d4ff'
-              e.currentTarget.style.transform = 'scale(1.02)'
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.background = '#faf0ff'
-              e.currentTarget.style.transform = 'scale(1)'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <span style={{ fontSize: '1.75rem' }}>🙈</span>
-              <div>
-                <div style={{ fontWeight: 'bold', fontSize: '1.1rem', color: '#7b1fa2' }}>
-                  Blindfold
-                </div>
-                <div style={{ fontSize: '0.85rem', color: '#555', marginTop: '0.25rem' }}>
-                  Flag starts hidden. Wrong guesses reveal sections. High risk, high reward!
+        {/* Grid layout for modes */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+          gap: '1rem'
+        }}>
+          {MODES.map(mode => (
+            <button
+              key={mode.id}
+              onClick={() => handleModeSelect(mode.route)}
+              style={{
+                padding: '1.25rem 1rem',
+                border: `2px solid ${mode.borderColor}`,
+                borderRadius: '0.5rem',
+                background: mode.bgColor,
+                cursor: 'pointer',
+                textAlign: 'left',
+                transition: 'all 0.2s ease'
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.background = mode.hoverBg
+                e.currentTarget.style.transform = 'scale(1.02)'
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.background = mode.bgColor
+                e.currentTarget.style.transform = 'scale(1)'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                <span style={{ fontSize: '1.75rem' }}>{mode.emoji}</span>
+                <div style={{ flex: 1 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span style={{ fontWeight: 'bold', fontSize: '1.1rem', color: mode.textColor }}>
+                      {mode.name}
+                    </span>
+                    <span style={{
+                      fontSize: '0.75rem',
+                      background: mode.borderColor,
+                      color: mode.id === 'european' ? '#333' : '#fff',
+                      padding: '0.15rem 0.4rem',
+                      borderRadius: '0.25rem',
+                      fontWeight: 'bold'
+                    }}>
+                      {mode.time}
+                    </span>
+                  </div>
+                  <div style={{ fontSize: '0.85rem', color: '#555', marginTop: '0.25rem' }}>
+                    {mode.description}
+                  </div>
                 </div>
               </div>
-            </div>
-          </button>
+            </button>
+          ))}
         </div>
 
         <button

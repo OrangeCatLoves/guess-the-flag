@@ -1,13 +1,17 @@
 // src/pages/Contact.jsx
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
+import Header from '../components/Header'
+import Footer from '../components/Footer'
 
 export default function Contact() {
   const navigate = useNavigate()
 
   return (
-    <div className="app-container">
-      <div className="content-card" style={{ textAlign: 'center', maxWidth: '600px' }}>
+    <div className="page-container">
+      <Header />
+      <main className="page-content">
+        <div className="content-card" style={{ textAlign: 'center', maxWidth: '600px', margin: '0 auto' }}>
         <h1 style={{ marginBottom: '1.5rem' }}>Contact Us</h1>
 
         <section style={{ marginBottom: '2rem' }}>
@@ -61,12 +65,9 @@ export default function Contact() {
           </ul>
         </section>
 
-        <div style={{ marginTop: '2rem' }}>
-          <button className="btn btn-back" onClick={() => navigate(-1)}>
-            Go Back
-          </button>
         </div>
-      </div>
+      </main>
+      <Footer />
     </div>
   )
 }

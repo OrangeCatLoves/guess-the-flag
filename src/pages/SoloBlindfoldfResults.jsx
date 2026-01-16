@@ -2,6 +2,9 @@
 import React from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useUser } from '../contexts/UserContext'
+import Header from '../components/Header'
+import Footer from '../components/Footer'
+import AdPlaceholder from '../components/AdPlaceholder'
 
 export default function SoloBlindfoldfResults() {
   const { state } = useLocation()
@@ -18,8 +21,10 @@ export default function SoloBlindfoldfResults() {
   const displayName = user.username || 'Player'
 
   return (
-    <div className="app-container">
-      <div className="content-card results-card">
+    <div className="page-container">
+      <Header minimal />
+      <main className="page-content">
+        <div className="content-card results-card" style={{ margin: '0 auto' }}>
 
         {/* Title */}
         <h1 className="results-title">
@@ -100,7 +105,12 @@ export default function SoloBlindfoldfResults() {
           </button>
         </div>
 
-      </div>
+        </div>
+
+        {/* Ad Zone */}
+        <AdPlaceholder size="leaderboard" id="blindfold-results-ad" />
+      </main>
+      <Footer />
     </div>
   )
 }
