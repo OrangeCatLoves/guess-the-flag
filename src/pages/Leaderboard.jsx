@@ -102,10 +102,10 @@ export default function Leaderboard() {
       return (
         <div>
           <div style={{ fontSize: '1.1em', fontWeight: 'bold' }}>
-            {entry.unified_score.toFixed(2)}
+            {(entry.unified_score ?? 0).toFixed(2)}
           </div>
           <div style={{ fontSize: '0.75em', color: '#666', marginTop: 4 }}>
-            Duel: {entry.duel_victories}W ({entry.win_rate}%)
+            Duel: {entry.duel_victories ?? 0}W ({entry.win_rate ?? 0}%)
           </div>
         </div>
       )
