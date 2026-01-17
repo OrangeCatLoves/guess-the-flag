@@ -2,6 +2,7 @@
 // Redesigned home page with proper layout for content and ads
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import axios from 'axios'
 import { useUser } from '../contexts/UserContext'
 import { useSocket } from '../contexts/SocketContext'
 import Header from '../components/Header'
@@ -72,6 +73,9 @@ export default function Home() {
   const [showModal, setShowModal] = useState(false)
   const [showSoloModal, setShowSoloModal] = useState(false)
   const [selectedOpponent, setSelectedOpponent] = useState(null)
+  const [topPlayers, setTopPlayers] = useState([])
+  const [userRank, setUserRank] = useState(null)
+  const [leaderboardLoading, setLeaderboardLoading] = useState(true)
 
   useEffect(() => {
     if (!socket) return
@@ -103,6 +107,39 @@ export default function Home() {
       socket.off('online-users', handler)
     }
   }, [socket])
+
+  // Fetch top players for mini leaderboard
+  useEffect(() => {
+    const API = `${import.meta.env.VITE_API_URL}/api/leaderboard`
+    setLeaderboardLoading(true)
+
+    axios.get(`${API}/unified?page=1`)
+      .then(res => {
+        const entries = res.data.entries || []
+        setTopPlayers(entries.slice(0, 10))
+
+        // Find current user's rank if not in top 10
+        if (user.username && !user.guest) {
+          const userIndex = entries.findIndex(e => e.username === user.username)
+          if (userIndex >= 10) {
+            setUserRank({
+              rank: userIndex + 1,
+              score: entries[userIndex].unified_score
+            })
+          } else if (userIndex === -1) {
+            // User not in first page, they might be ranked lower
+            // For simplicity, we'll just show they're not ranked yet
+            setUserRank(null)
+          } else {
+            setUserRank(null) // User is in top 10, no need to show separately
+          }
+        }
+      })
+      .catch(() => {
+        setTopPlayers([])
+      })
+      .finally(() => setLeaderboardLoading(false))
+  }, [user.username, user.guest])
 
   return (
     <div className="page-container">
@@ -185,6 +222,77 @@ export default function Home() {
               <p className="home-stat-value">2</p>
               <p className="home-stat-label">Play Styles</p>
             </div>
+          </div>
+        </section>
+
+        {/* Mini Leaderboard Section */}
+        <section className="home-section">
+          <h2 className="home-section-title">Top Players</h2>
+          <div className="mini-leaderboard">
+            {leaderboardLoading ? (
+              <p style={{ textAlign: 'center', padding: 20, color: '#666' }}>Loading...</p>
+            ) : topPlayers.length === 0 ? (
+              <p style={{ textAlign: 'center', padding: 20, color: '#666' }}>
+                No players yet. Be the first!
+              </p>
+            ) : (
+              <>
+                <div className="mini-leaderboard-header">
+                  <span>Rank</span>
+                  <span>Player</span>
+                  <span>Score</span>
+                </div>
+                {topPlayers.map((player, idx) => {
+                  const rank = idx + 1
+                  const isCurrentUser = player.username === user.username
+                  const medalColors = ['#FFD700', '#C0C0C0', '#CD7F32']
+
+                  return (
+                    <div
+                      key={idx}
+                      className={`mini-leaderboard-row ${isCurrentUser ? 'highlight' : ''}`}
+                    >
+                      <span className={`mini-leaderboard-rank ${rank <= 3 ? 'medal' : ''}`}
+                        style={rank <= 3 ? { background: medalColors[rank - 1] } : {}}
+                      >
+                        {rank}
+                      </span>
+                      <span className="mini-leaderboard-name">
+                        {player.username}
+                        {isCurrentUser && <span className="you-badge">(you)</span>}
+                      </span>
+                      <span className="mini-leaderboard-score">
+                        {(player.unified_score ?? 0).toFixed(0)}
+                      </span>
+                    </div>
+                  )
+                })}
+
+                {/* Show user's rank if not in top 10 */}
+                {userRank && (
+                  <>
+                    <div className="mini-leaderboard-divider">...</div>
+                    <div className="mini-leaderboard-row highlight">
+                      <span className="mini-leaderboard-rank">{userRank.rank}</span>
+                      <span className="mini-leaderboard-name">
+                        {user.username}
+                        <span className="you-badge">(you)</span>
+                      </span>
+                      <span className="mini-leaderboard-score">
+                        {(userRank.score ?? 0).toFixed(0)}
+                      </span>
+                    </div>
+                  </>
+                )}
+
+                <button
+                  className="btn mini-leaderboard-btn"
+                  onClick={() => navigate('/leaderboard')}
+                >
+                  View Full Leaderboard
+                </button>
+              </>
+            )}
           </div>
         </section>
       </main>

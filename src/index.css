@@ -919,3 +919,121 @@ body {
   color: #666;
   margin: 0;
 }
+
+/* ----- 8. Mini Leaderboard (Home Page) ----- */
+
+.mini-leaderboard {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  max-width: 500px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.mini-leaderboard-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: #333;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.mini-leaderboard-header span:first-child {
+  width: 50px;
+  text-align: center;
+}
+
+.mini-leaderboard-header span:nth-child(2) {
+  flex: 1;
+  text-align: left;
+  padding-left: 0.5rem;
+}
+
+.mini-leaderboard-header span:last-child {
+  width: 80px;
+  text-align: right;
+}
+
+.mini-leaderboard-row {
+  display: flex;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.15s;
+}
+
+.mini-leaderboard-row:hover {
+  background: #fafafa;
+}
+
+.mini-leaderboard-row.highlight {
+  background: #fffde7;
+}
+
+.mini-leaderboard-rank {
+  width: 50px;
+  text-align: center;
+  font-weight: 600;
+  color: #333;
+}
+
+.mini-leaderboard-rank.medal {
+  color: #fff;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  margin-left: 11px;
+}
+
+.mini-leaderboard-name {
+  flex: 1;
+  text-align: left;
+  padding-left: 0.5rem;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.you-badge {
+  color: #666;
+  font-size: 0.8rem;
+  margin-left: 0.35rem;
+}
+
+.mini-leaderboard-score {
+  width: 80px;
+  text-align: right;
+  font-weight: 600;
+  color: #4CAF50;
+}
+
+.mini-leaderboard-divider {
+  text-align: center;
+  padding: 0.5rem;
+  color: #999;
+  font-size: 1.2rem;
+  letter-spacing: 0.2rem;
+}
+
+.mini-leaderboard-btn {
+  display: block;
+  width: calc(100% - 2rem);
+  margin: 1rem;
+  background: #4CAF50;
+  color: #fff;
+  text-align: center;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.mini-leaderboard-btn:hover {
+  background: #43a047;
+}
