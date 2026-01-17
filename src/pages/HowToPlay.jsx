@@ -63,32 +63,27 @@ function Callout({ number, title, children }) {
   )
 }
 
-// Screenshot placeholder with annotation markers
-function ScreenshotPlaceholder({ id, title, markers = [], height = '300px' }) {
+// Screenshot component with annotation markers
+function Screenshot({ id, alt, markers = [] }) {
   return (
     <div style={{
       position: 'relative',
       width: '100%',
       maxWidth: '600px',
-      height,
-      background: 'linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%)',
-      border: '2px dashed #bbb',
-      borderRadius: '8px',
       margin: '20px auto',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      color: '#888',
-      fontSize: '14px'
+      borderRadius: '8px',
+      overflow: 'hidden',
+      boxShadow: '0 4px 12px rgba(0,0,0,0.15)'
     }}>
-      {/* Placeholder text - remove when adding actual screenshot */}
-      <div style={{ textAlign: 'center', padding: '20px' }}>
-        <div style={{ fontSize: '40px', marginBottom: '10px' }}>📸</div>
-        <div>Screenshot: {title}</div>
-        <div style={{ fontSize: '12px', marginTop: '5px' }}>Image ID: {id}</div>
-      </div>
-
+      <img
+        src={`/images/${id}.png`}
+        alt={alt}
+        style={{
+          width: '100%',
+          height: 'auto',
+          display: 'block'
+        }}
+      />
       {/* Annotation markers */}
       {markers.map((marker, idx) => (
         <Marker key={idx} number={marker.number} top={marker.top} left={marker.left} />
@@ -173,17 +168,16 @@ export default function HowToPlay() {
 
           <h3 style={{ color: '#333', marginTop: '25px' }}>The Solo Game Interface</h3>
 
-          <ScreenshotPlaceholder
+          <Screenshot
             id="solo-gameplay"
-            title="Solo Mode Gameplay Screen"
-            height="350px"
+            alt="Solo Mode Gameplay Screen showing flag, timer, score, and input controls"
             markers={[
-              { number: 1, top: '5%', left: '85%' },
-              { number: 2, top: '25%', left: '50%' },
-              { number: 3, top: '55%', left: '50%' },
-              { number: 4, top: '75%', left: '30%' },
-              { number: 5, top: '75%', left: '70%' },
-              { number: 6, top: '90%', left: '50%' }
+              { number: 1, top: '8%', left: '72%' },
+              { number: 2, top: '42%', left: '88%' },
+              { number: 3, top: '81%', left: '72%' },
+              { number: 4, top: '68%', left: '65%' },
+              { number: 5, top: '90%', left: '54%' },
+              { number: 6, top: '13%', left: '67%' }
             ]}
           />
 
@@ -270,14 +264,13 @@ export default function HowToPlay() {
 
           <h3 style={{ color: '#333', marginTop: '25px' }}>The Blindfold Interface</h3>
 
-          <ScreenshotPlaceholder
+          <Screenshot
             id="blindfold-gameplay"
-            title="Blindfold Mode - Partially Revealed Flag"
-            height="350px"
+            alt="Blindfold Mode showing partially revealed flag with hidden panels"
             markers={[
-              { number: 1, top: '30%', left: '30%' },
-              { number: 2, top: '30%', left: '70%' },
-              { number: 3, top: '85%', left: '50%' }
+              { number: 1, top: '18%', left: '22%' },
+              { number: 2, top: '18%', left: '55%' },
+              { number: 3, top: '77%', left: '72%' }
             ]}
           />
 
@@ -350,13 +343,12 @@ export default function HowToPlay() {
 
           <h3 style={{ color: '#333', marginTop: '25px' }}>Starting a Duel</h3>
 
-          <ScreenshotPlaceholder
+          <Screenshot
             id="duel-invite"
-            title="Duel Mode - Opponent Selection"
-            height="280px"
+            alt="Duel Mode opponent selection modal showing online players"
             markers={[
-              { number: 1, top: '20%', left: '50%' },
-              { number: 2, top: '60%', left: '50%' }
+              { number: 1, top: '50%', left: '90%' },
+              { number: 2, top: '82%', left: '55%' }
             ]}
           />
 
@@ -373,15 +365,14 @@ export default function HowToPlay() {
 
           <h3 style={{ color: '#333', marginTop: '30px' }}>The Duel Game Interface</h3>
 
-          <ScreenshotPlaceholder
+          <Screenshot
             id="duel-gameplay"
-            title="Duel Mode Gameplay"
-            height="350px"
+            alt="Duel Mode gameplay showing flag, timer, and scoring"
             markers={[
-              { number: 1, top: '5%', left: '15%' },
-              { number: 2, top: '5%', left: '85%' },
-              { number: 3, top: '5%', left: '50%' },
-              { number: 4, top: '45%', left: '50%' }
+              { number: 1, top: '94%', left: '72%' },
+              { number: 2, top: '5%', left: '67%' },
+              { number: 3, top: '59%', left: '70%' },
+              { number: 4, top: '66%', left: '66%' }
             ]}
           />
 
