@@ -359,4 +359,178 @@ router.get('/leaderboard/unified', async (req, res) => {
   }
 })
 
+// GET /api/profile/:username
+// Fetch user profile with stats and ranks
+router.get('/profile/:username', async (req, res) => {
+  const { username } = req.params
+
+  try {
+    // 1) Get user data
+    const { rows: userRows } = await db.query(
+      `SELECT
+        id, username, created_at,
+        duel_victories, duel_games_played,
+        best_solo_score, last_best_solo_score,
+        best_blindfold_score, last_best_blindfold_score,
+        best_territories_score, last_best_territories_score,
+        best_japan_score, last_best_japan_score,
+        best_us_states_score, last_best_us_states_score,
+        best_european_score, last_best_european_score
+      FROM users
+      WHERE LOWER(username) = LOWER($1)`,
+      [username]
+    )
+
+    if (!userRows.length) {
+      return res.status(404).json({ error: 'User not found' })
+    }
+
+    const user = userRows[0]
+
+    // 2) Calculate ranks for each leaderboard
+    const rankQueries = await Promise.all([
+      // Solo Countries rank
+      db.query(
+        `SELECT COUNT(*) + 1 as rank FROM users WHERE best_solo_score > $1`,
+        [user.best_solo_score || 0]
+      ),
+      // Territories rank
+      db.query(
+        `SELECT COUNT(*) + 1 as rank FROM users WHERE best_territories_score > $1`,
+        [user.best_territories_score || 0]
+      ),
+      // Japan rank
+      db.query(
+        `SELECT COUNT(*) + 1 as rank FROM users WHERE best_japan_score > $1`,
+        [user.best_japan_score || 0]
+      ),
+      // US States rank
+      db.query(
+        `SELECT COUNT(*) + 1 as rank FROM users WHERE best_us_states_score > $1`,
+        [user.best_us_states_score || 0]
+      ),
+      // European rank
+      db.query(
+        `SELECT COUNT(*) + 1 as rank FROM users WHERE best_european_score > $1`,
+        [user.best_european_score || 0]
+      ),
+      // Blindfold rank
+      db.query(
+        `SELECT COUNT(*) + 1 as rank FROM users WHERE best_blindfold_score > $1`,
+        [user.best_blindfold_score || 0]
+      ),
+      // Duel rank (by victories)
+      db.query(
+        `SELECT COUNT(*) + 1 as rank FROM users WHERE duel_victories > $1`,
+        [user.duel_victories || 0]
+      ),
+      // Total users count
+      db.query(`SELECT COUNT(*) as total FROM users`)
+    ])
+
+    const totalUsers = parseInt(rankQueries[7].rows[0].total, 10)
+
+    // 3) Calculate unified score and rank
+    const DUEL_CAP = 100
+    const DUEL_MULTIPLIER = 35000
+
+    const victories = user.duel_victories || 0
+    const gamesPlayed = user.duel_games_played || 0
+    const winRate = gamesPlayed > 0 ? victories / gamesPlayed : 0
+    const cappedVictories = Math.min(victories, DUEL_CAP)
+    const duelScore = (cappedVictories / DUEL_CAP) * winRate * DUEL_MULTIPLIER
+
+    const unifiedScore = (user.best_solo_score || 0) +
+                        (user.best_territories_score || 0) +
+                        (user.best_japan_score || 0) +
+                        (user.best_us_states_score || 0) +
+                        (user.best_european_score || 0) +
+                        (user.best_blindfold_score || 0) +
+                        duelScore
+
+    // Calculate unified rank
+    const { rows: allUsers } = await db.query(`
+      SELECT
+        duel_victories, duel_games_played,
+        best_solo_score, best_blindfold_score,
+        best_territories_score, best_japan_score,
+        best_us_states_score, best_european_score
+      FROM users
+    `)
+
+    let unifiedRank = 1
+    for (const u of allUsers) {
+      const uVictories = u.duel_victories || 0
+      const uGames = u.duel_games_played || 0
+      const uWinRate = uGames > 0 ? uVictories / uGames : 0
+      const uCapped = Math.min(uVictories, DUEL_CAP)
+      const uDuelScore = (uCapped / DUEL_CAP) * uWinRate * DUEL_MULTIPLIER
+
+      const uUnified = (u.best_solo_score || 0) +
+                      (u.best_territories_score || 0) +
+                      (u.best_japan_score || 0) +
+                      (u.best_us_states_score || 0) +
+                      (u.best_european_score || 0) +
+                      (u.best_blindfold_score || 0) +
+                      uDuelScore
+
+      if (uUnified > unifiedScore) unifiedRank++
+    }
+
+    // 4) Build response
+    res.json({
+      username: user.username,
+      createdAt: user.created_at,
+      totalUsers,
+      stats: {
+        unified: {
+          score: Math.round(unifiedScore * 100) / 100,
+          rank: unifiedRank
+        },
+        solo: {
+          countries: {
+            best: user.best_solo_score || 0,
+            last: user.last_best_solo_score || 0,
+            rank: parseInt(rankQueries[0].rows[0].rank, 10)
+          },
+          territories: {
+            best: user.best_territories_score || 0,
+            last: user.last_best_territories_score || 0,
+            rank: parseInt(rankQueries[1].rows[0].rank, 10)
+          },
+          japan: {
+            best: user.best_japan_score || 0,
+            last: user.last_best_japan_score || 0,
+            rank: parseInt(rankQueries[2].rows[0].rank, 10)
+          },
+          usStates: {
+            best: user.best_us_states_score || 0,
+            last: user.last_best_us_states_score || 0,
+            rank: parseInt(rankQueries[3].rows[0].rank, 10)
+          },
+          european: {
+            best: user.best_european_score || 0,
+            last: user.last_best_european_score || 0,
+            rank: parseInt(rankQueries[4].rows[0].rank, 10)
+          }
+        },
+        blindfold: {
+          best: user.best_blindfold_score || 0,
+          last: user.last_best_blindfold_score || 0,
+          rank: parseInt(rankQueries[5].rows[0].rank, 10)
+        },
+        duel: {
+          victories: victories,
+          gamesPlayed: gamesPlayed,
+          winRate: gamesPlayed > 0 ? Math.round(winRate * 100) : 0,
+          rank: parseInt(rankQueries[6].rows[0].rank, 10)
+        }
+      }
+    })
+  } catch (err) {
+    console.error('Profile fetch error:', err)
+    res.status(500).json({ error: 'Could not load profile' })
+  }
+})
+
 module.exports = router;

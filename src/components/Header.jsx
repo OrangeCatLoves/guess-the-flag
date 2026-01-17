@@ -2,12 +2,15 @@
 // Global navigation header component
 import React, { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
+import { useUser } from '../contexts/UserContext'
 
 export default function Header({ minimal = false }) {
   const navigate = useNavigate()
   const location = useLocation()
+  const { user } = useUser()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
+  // Base navigation links
   const navLinks = [
     { path: '/home', label: 'Home' },
     { path: '/how-to-play', label: 'How to Play' },
@@ -16,7 +19,12 @@ export default function Header({ minimal = false }) {
     { path: '/contact', label: 'Contact' }
   ]
 
-  const isActive = (path) => location.pathname === path
+  // Add profile link for logged-in non-guest users
+  if (user?.username && !user.guest) {
+    navLinks.push({ path: `/profile/${user.username}`, label: 'Profile' })
+  }
+
+  const isActive = (path) => location.pathname === path || location.pathname.startsWith('/profile/') && path.startsWith('/profile/')
 
   // Minimal header for results pages - just logo
   if (minimal) {

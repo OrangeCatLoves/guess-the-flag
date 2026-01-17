@@ -252,7 +252,17 @@ export default function Leaderboard() {
                         }}>
                           {rank}
                         </strong>
-                        <span style={{ fontWeight: highlightSelf(e) ? 'bold' : 'normal' }}>
+                        <span
+                          style={{
+                            fontWeight: highlightSelf(e) ? 'bold' : 'normal',
+                            cursor: 'pointer',
+                            color: '#1976d2',
+                            textDecoration: 'none'
+                          }}
+                          onClick={() => navigate(`/profile/${e.username}`)}
+                          onMouseEnter={(ev) => ev.target.style.textDecoration = 'underline'}
+                          onMouseLeave={(ev) => ev.target.style.textDecoration = 'none'}
+                        >
                           {e.username}
                           {highlightSelf(e) && <span style={{ color: '#666', fontSize: '0.8em' }}> (you)</span>}
                         </span>

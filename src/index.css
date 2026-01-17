@@ -1058,6 +1058,16 @@ body {
   color: #333;
 }
 
+.mini-leaderboard-name.clickable-username {
+  cursor: pointer;
+  color: #1976d2;
+  transition: color 0.15s;
+}
+
+.mini-leaderboard-name.clickable-username:hover {
+  text-decoration: underline;
+}
+
 .you-badge {
   color: #666;
   font-size: 0.8rem;
@@ -1094,4 +1104,281 @@ body {
 
 .mini-leaderboard-btn:hover {
   background: #43a047;
+}
+
+/* ----- 9. Profile Page ----- */
+
+.profile-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.profile-header-card {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4CAF50, #2e7d32);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.profile-info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.profile-username {
+  font-size: 1.75rem;
+  color: #333;
+  margin: 0 0 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.profile-you-badge {
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 400;
+}
+
+.profile-joined {
+  color: #888;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.profile-overall-rank {
+  text-align: center;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+  border-radius: 0.75rem;
+  border: 2px solid #ffd54f;
+}
+
+.overall-rank-label {
+  font-size: 0.8rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.overall-rank-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #f57f17;
+}
+
+.overall-rank-score {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.profile-section {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.profile-section-title {
+  font-size: 1.25rem;
+  color: #333;
+  margin: 0 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-icon {
+  font-size: 1.5rem;
+}
+
+.profile-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.profile-stat-card {
+  background: #f8f9fa;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  text-align: center;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.profile-stat-card:hover {
+  border-color: #4CAF50;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.15);
+}
+
+.stat-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.stat-card-icon {
+  font-size: 1.25rem;
+}
+
+.stat-card-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.stat-card-score {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #4CAF50;
+  line-height: 1.2;
+}
+
+.stat-card-last {
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 0.25rem;
+}
+
+.stat-card-rank {
+  font-size: 0.8rem;
+  color: #333;
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+.stat-card-total {
+  color: #999;
+  font-weight: 400;
+}
+
+/* Duel Stats */
+.profile-duel-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  text-align: center;
+}
+
+.duel-stat {
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 0.75rem;
+}
+
+.duel-stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.duel-stat-value.wins {
+  color: #4CAF50;
+}
+
+.duel-stat-value.losses {
+  color: #e53935;
+}
+
+.duel-stat-value.winrate {
+  color: #1976d2;
+}
+
+.duel-stat-value.rank {
+  color: #f57f17;
+}
+
+.duel-stat-label {
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 0.25rem;
+}
+
+.duel-games-played {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+/* Profile Actions */
+.profile-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* Guest Prompt */
+.profile-guest-prompt {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.guest-prompt-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.profile-guest-prompt h2 {
+  color: #333;
+  margin: 0 0 0.75rem;
+}
+
+.profile-guest-prompt p {
+  color: #666;
+  max-width: 400px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .profile-header-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile-info {
+    text-align: center;
+  }
+
+  .profile-username {
+    justify-content: center;
+  }
+
+  .profile-duel-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .profile-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

@@ -274,7 +274,10 @@ export default function Home() {
                       >
                         {rank}
                       </span>
-                      <span className="mini-leaderboard-name">
+                      <span
+                        className="mini-leaderboard-name clickable-username"
+                        onClick={() => navigate(`/profile/${player.username}`)}
+                      >
                         {player.username}
                         {isCurrentUser && <span className="you-badge">(you)</span>}
                       </span>

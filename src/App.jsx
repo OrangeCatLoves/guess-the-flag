@@ -15,6 +15,7 @@ import TermsOfService from './pages/TermsOfService'
 import Contact from './pages/Contact'
 import HowToPlay from './pages/HowToPlay'
 import About from './pages/About'
+import Profile from './pages/Profile'
 import GlobalModals from './components/GlobalModals'
 
 export default function App() {
@@ -46,6 +47,7 @@ export default function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/how-to-play" element={<HowToPlay />} />
         <Route path="/about" element={<About />} />
+        <Route path="/profile/:username" element={<Profile />} />
       </Routes>
     </>
   )
