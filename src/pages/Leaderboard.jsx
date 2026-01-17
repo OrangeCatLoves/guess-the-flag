@@ -8,6 +8,11 @@ import Footer from '../components/Footer'
 import AdPlaceholder from '../components/AdPlaceholder'
 import '../index.css'
 
+// Format number with commas (e.g., 132360 -> 132,360)
+const formatNumber = (num) => {
+  return Math.round(num).toLocaleString()
+}
+
 // Mode configurations
 const MODES = {
   unified: {
@@ -102,7 +107,7 @@ export default function Leaderboard() {
       return (
         <div>
           <div style={{ fontSize: '1.1em', fontWeight: 'bold' }}>
-            {(entry.unified_score ?? 0).toFixed(2)}
+            {formatNumber(entry.unified_score ?? 0)}
           </div>
           <div style={{ fontSize: '0.75em', color: '#666', marginTop: 4 }}>
             Duel: {entry.duel_victories ?? 0}W ({entry.win_rate ?? 0}%)
@@ -114,10 +119,10 @@ export default function Leaderboard() {
     if (mode === 'duel') {
       return (
         <div>
-          <div>Wins: {entry.duel_victories ?? 0}</div>
+          <div>Wins: {formatNumber(entry.duel_victories ?? 0)}</div>
           {entry.duel_games_played !== undefined && (
             <div style={{ fontSize: '0.85em', color: '#666' }}>
-              Games: {entry.duel_games_played} ({entry.duel_games_played > 0 ? Math.round((entry.duel_victories / entry.duel_games_played) * 100) : 0}%)
+              Games: {formatNumber(entry.duel_games_played)} ({entry.duel_games_played > 0 ? Math.round((entry.duel_victories / entry.duel_games_played) * 100) : 0}%)
             </div>
           )}
         </div>
@@ -136,10 +141,10 @@ export default function Leaderboard() {
 
     return (
       <>
-        <div>Best: {(entry[scoreKey] ?? 0).toFixed(2)}</div>
+        <div>Best: {formatNumber(entry[scoreKey] ?? 0)}</div>
         {entry[lastScoreKey] !== undefined && (
           <div style={{ fontSize: '0.85em', color: '#666' }}>
-            Last: {(entry[lastScoreKey] ?? 0).toFixed(2)}
+            Last: {formatNumber(entry[lastScoreKey] ?? 0)}
           </div>
         )}
       </>

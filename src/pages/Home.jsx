@@ -11,6 +11,11 @@ import AdPlaceholder from '../components/AdPlaceholder'
 import DuelModal from '../components/DuelModal'
 import SoloModeModal from '../components/SoloModeModal'
 
+// Format number with commas (e.g., 132360 -> 132,360)
+const formatNumber = (num) => {
+  return Math.round(num).toLocaleString()
+}
+
 // Game mode data for the cards
 const GAME_MODES = [
   {
@@ -209,18 +214,30 @@ export default function Home() {
         {/* Stats Section */}
         <section className="home-section">
           <h2 className="home-section-title">GuessTheFlag by the Numbers</h2>
-          <div className="home-stats">
-            <div className="home-stat">
+          <div className="home-stats-grid">
+            <div className="home-stat-card">
+              <div className="home-stat-icon">🏳️</div>
               <p className="home-stat-value">433+</p>
               <p className="home-stat-label">Unique Flags</p>
+              <p className="home-stat-sublabel">From 6 categories worldwide</p>
             </div>
-            <div className="home-stat">
+            <div className="home-stat-card">
+              <div className="home-stat-icon">🎮</div>
               <p className="home-stat-value">6</p>
               <p className="home-stat-label">Game Modes</p>
+              <p className="home-stat-sublabel">Countries, territories & more</p>
             </div>
-            <div className="home-stat">
+            <div className="home-stat-card">
+              <div className="home-stat-icon">⚔️</div>
               <p className="home-stat-value">2</p>
               <p className="home-stat-label">Play Styles</p>
+              <p className="home-stat-sublabel">Solo practice or duel friends</p>
+            </div>
+            <div className="home-stat-card">
+              <div className="home-stat-icon">🌍</div>
+              <p className="home-stat-value">195</p>
+              <p className="home-stat-label">Countries</p>
+              <p className="home-stat-sublabel">Every UN-recognized nation</p>
             </div>
           </div>
         </section>
@@ -262,7 +279,7 @@ export default function Home() {
                         {isCurrentUser && <span className="you-badge">(you)</span>}
                       </span>
                       <span className="mini-leaderboard-score">
-                        {(player.unified_score ?? 0).toFixed(0)}
+                        {formatNumber(player.unified_score ?? 0)}
                       </span>
                     </div>
                   )
@@ -279,7 +296,7 @@ export default function Home() {
                         <span className="you-badge">(you)</span>
                       </span>
                       <span className="mini-leaderboard-score">
-                        {(userRank.score ?? 0).toFixed(0)}
+                        {formatNumber(userRank.score ?? 0)}
                       </span>
                     </div>
                   </>
