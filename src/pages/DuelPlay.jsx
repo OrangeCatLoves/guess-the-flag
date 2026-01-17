@@ -184,40 +184,20 @@ export default function DuelPlay() {
     return () => { socket.off('opponent-left', onLeft) }
   }, [socket, navigate])
 
-  // submit guess (now includes round)
+  // submit guess - server calculates score server-side
   const handleSubmit = () => {
     if (!guess.trim()) return alert('Please enter a guess!');
     socket.emit('submit-guess', {
-      sessionId, round, guess,
-      hintsUsed: hintsUsed,
-      timeLeft, clientId
+      sessionId, round, guess
     });
   }
 
-  // listen for score updates & game over
-  useEffect(() => {
-    if (!socket) return
-    const onScore = ({ socketId, totalScore }) => {
-      if (socketId === socket.id) setTotalScore(totalScore)
-    }
-    const onOver  = data => navigate('/results', { state: data })
-    socket.on('score-update', onScore)
-    socket.on('game-over',    onOver)
-    return () => {
-      socket.off('score-update', onScore)
-      socket.off('game-over',    onOver)
-    }
-  }, [socket, navigate])
-
   // re-register on play page load so server knows who this socket is
+  // Server uses JWT from socket connection for authentication
   useEffect(() => {
     if (!socket || !user.username) return
-    socket.emit('register', {
-      userId:   user.userId,
-      username: user.username,
-      guest:    user.guest
-    })
-  }, [socket, user.userId, user.username, user.guest])
+    socket.emit('register')
+  }, [socket, user.username])
 
   if (!session || !session.flags || !session.flags[round - 1]) {
     return <div style={{ textAlign:'center', color:'#fff' }}>Loading game…</div>

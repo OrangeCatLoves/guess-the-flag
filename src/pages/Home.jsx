@@ -91,14 +91,11 @@ export default function Home() {
   }, [socket, navigate])
 
   // Register with the socket server
+  // Server uses JWT from socket connection for authentication
   useEffect(() => {
     if (!socket || !user.username) return
-    socket.emit('register', {
-      userId: user.userId,
-      username: user.username,
-      guest: user.guest
-    })
-  }, [socket, user.userId, user.username, user.guest])
+    socket.emit('register')
+  }, [socket, user.username])
 
   // Listen for online users updates
   useEffect(() => {

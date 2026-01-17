@@ -66,8 +66,13 @@ function registerBlindfoldfHandlers(io) {
 
     /**
      * Start new blindfold session
+     * Uses verified user data from JWT middleware (socket.data.user)
      */
-    socket.on('blindfold-start', ({ clientId, userId }) => {
+    socket.on('blindfold-start', ({ clientId }) => {
+      // Get verified user data from socket (set by JWT middleware)
+      const verifiedUser = socket.data.user || {}
+      const userId = verifiedUser.userId || null
+
       // Check if client already has an active session
       const existingSessionId = clientToSession.get(clientId)
       if (existingSessionId) {
@@ -94,7 +99,7 @@ function registerBlindfoldfHandlers(io) {
       const session = {
         sessionId,
         clientId,
-        userId: userId || null,
+        userId, // From verified JWT, not client-provided
         flags: shuffledFlags,
         currentFlagIndex: 0,
         revealedSections: [], // Which of the 8 sections are revealed for current flag

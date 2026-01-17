@@ -6,7 +6,13 @@ const db = require('./db')
 const rateLimit = require('express-rate-limit');
 
 const router = express.Router()
-const JWT_SECRET = process.env.JWT_SECRET || 'please_set_a_real_secret'
+
+// SECURITY: JWT_SECRET must be set - no fallback
+const JWT_SECRET = process.env.JWT_SECRET
+if (!JWT_SECRET) {
+  console.error('FATAL: JWT_SECRET environment variable is not set')
+  process.exit(1)
+}
 
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes

@@ -36,8 +36,13 @@ module.exports.registerSoloHandlers = function registerSoloHandlers(io) {
 
     /**
      * Start a solo session
+     * Uses verified user data from JWT middleware (socket.data.user)
      */
-    socket.on('solo-start', ({ clientId, userId }) => {
+    socket.on('solo-start', ({ clientId }) => {
+      // Get verified user data from socket (set by JWT middleware)
+      const verifiedUser = socket.data.user || {}
+      const userId = verifiedUser.userId
+
       let sessionId = clientToSolo.get(clientId);
       if (sessionId && soloSessions.has(sessionId)) {
         socket.emit('solo-started', { sessionId });
@@ -56,7 +61,7 @@ module.exports.registerSoloHandlers = function registerSoloHandlers(io) {
 
       soloSessions.set(sessionId, {
         clientId,
-        userId,
+        userId, // From verified JWT, not client-provided
         startedAt,
         idx: 0,
         codes,

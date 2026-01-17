@@ -32,17 +32,13 @@ export default function SoloPlay() {
   const [skipAnswer, setSkipAnswer] = useState(null)
   const inputRef = useRef(null)
 
-  // Start or join
+  // Start or join - server gets userId from JWT
   useEffect(() => {
     if (!socket || !clientId) return
     if (sessionId) {
-      const payload = { sessionId, clientId }
-      if (!user.guest) payload.userId = user.userId
-      socket.emit('join-solo', payload)
+      socket.emit('join-solo', { sessionId, clientId })
     } else {
-      const payload = { clientId }
-      if (!user.guest) payload.userId = user.userId
-      socket.emit('solo-start', payload)
+      socket.emit('solo-start', { clientId })
     }
   }, [socket, clientId, sessionId])
 

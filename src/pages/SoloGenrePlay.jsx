@@ -63,17 +63,13 @@ export default function SoloGenrePlay() {
 
   const genreName = GENRE_NAMES[genre] || genre
 
-  // Start or join
+  // Start or join - server gets userId from JWT
   useEffect(() => {
     if (!socket || !clientId || !genre) return
     if (sessionId) {
-      const payload = { sessionId, clientId, genre }
-      if (!user.guest) payload.userId = user.userId
-      socket.emit('join-genre', payload)
+      socket.emit('join-genre', { sessionId, clientId, genre })
     } else {
-      const payload = { clientId, genre }
-      if (!user.guest) payload.userId = user.userId
-      socket.emit('genre-start', payload)
+      socket.emit('genre-start', { clientId, genre })
     }
   }, [socket, clientId, sessionId, genre])
 

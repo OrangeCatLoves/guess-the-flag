@@ -183,8 +183,17 @@ function registerDuelHandlers(io) {
       })
     })
 
-    // 1) registration
-    socket.on('register', async ({ userId, username, guest }) => {
+    // 1) registration - use verified user data from JWT middleware
+    socket.on('register', async () => {
+      // Use verified user data from socket.data (set by JWT middleware)
+      const { userId, username, guest } = socket.data.user || {}
+
+      // If no verified user data, reject registration
+      if (!username) {
+        console.warn(`[DUEL] Registration rejected for ${socket.id}: no verified user`)
+        return socket.emit('register-error', 'Authentication required')
+      }
+
       let wins = 0
       if (!guest) {
         try {
@@ -362,8 +371,8 @@ function registerDuelHandlers(io) {
     });
 
 
-    // 5) handle guess submissions
-    socket.on('submit-guess', ({ sessionId, guess, hintsUsed, timeLeft, round }) => {
+    // 5) handle guess submissions - SERVER-SIDE SCORING
+    socket.on('submit-guess', ({ sessionId, guess, round }) => {
       const scoresMap = sessionScores.get(sessionId)
       if (!scoresMap) return
 
@@ -385,18 +394,37 @@ function registerDuelHandlers(io) {
         // wrong: notify client and bail out
         return socket.emit('incorrect-guess')
       }
-      
-      // calculate hint‑penalty
+
+      // SERVER-SIDE: Calculate timeLeft from server's authoritative timer
+      const startTs = sessionStartTimes.get(sessionId)
+      if (!startTs) return
+      const elapsedSec = Math.floor((Date.now() - startTs) / 1000)
+      const perRound = ROUND_DURATION / 1000
+      const roundStartSec = (round - 1) * perRound
+      const secIntoRound = elapsedSec - roundStartSec
+      const timeLeft = Math.max(perRound - secIntoRound, 0)
+
+      // SERVER-SIDE: Get hints used from server's tracking
+      const clientId = socketToClient.get(socket.id)
+      const perHints = sessionHintUsage.get(sessionId)
+      let serverHintsUsed = 0
+      if (perHints) {
+        const usage = perHints.get(clientId)
+        if (usage && usage.round === round) {
+          serverHintsUsed = usage.count || 0
+        }
+      }
+
+      // calculate hint‑penalty using SERVER-TRACKED hints
       const penalties   = [150,300,750]
-      const count       = Math.min(Number(hintsUsed)||0, penalties.length)
+      const count       = Math.min(serverHintsUsed, penalties.length)
       const hintPenalty = penalties.slice(0,count).reduce((s,p)=>s+p,0)
 
       // base + time fraction
       const base = Math.max(1500 - hintPenalty, 0)
-      const pts  = Math.floor(base * (timeLeft / (ROUND_DURATION/1000)))
+      const pts  = Math.floor(base * (timeLeft / perRound))
 
-      // update score
-      const clientId = socketToClient.get(socket.id)
+      // update score (clientId already declared above)
       const prev     = scoresMap.get(clientId) || 0
       scoresMap.set(clientId, prev + pts)
 

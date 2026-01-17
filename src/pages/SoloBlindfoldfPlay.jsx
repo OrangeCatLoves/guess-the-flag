@@ -42,22 +42,19 @@ export default function SoloBlindfoldfPlay() {
   const currentImageRef = useRef(null) // Track which image we're waiting to load
 
   // Start or join session - runs only once on mount
+  // Start or join - server gets userId from JWT
   useEffect(() => {
     if (!socket || !clientId || hasStartedRef.current) return
     hasStartedRef.current = true
 
     // If we have a session ID from URL, try to rejoin it
     if (initialParam) {
-      const payload = { sessionId: initialParam, clientId }
-      if (!user.guest) payload.userId = user.userId
-      socket.emit('blindfold-join', payload)
+      socket.emit('blindfold-join', { sessionId: initialParam, clientId })
     } else {
       // Start new session
-      const payload = { clientId }
-      if (!user.guest) payload.userId = user.userId
-      socket.emit('blindfold-start', payload)
+      socket.emit('blindfold-start', { clientId })
     }
-  }, [socket, clientId, initialParam, user.guest, user.userId])
+  }, [socket, clientId, initialParam])
 
   // blindfold-started
   useEffect(() => {

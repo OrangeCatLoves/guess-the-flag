@@ -45,8 +45,13 @@ module.exports.registerSoloGenreHandlers = function registerSoloGenreHandlers(io
 
     /**
      * Start a solo genre session
+     * Uses verified user data from JWT middleware (socket.data.user)
      */
-    socket.on('genre-start', ({ clientId, userId, genre }) => {
+    socket.on('genre-start', ({ clientId, genre }) => {
+      // Get verified user data from socket (set by JWT middleware)
+      const verifiedUser = socket.data.user || {};
+      const userId = verifiedUser.userId;
+
       // Validate genre
       const genreData = getGenreFlags(genre);
       if (!genreData || genreData.flags.length === 0) {
@@ -72,7 +77,7 @@ module.exports.registerSoloGenreHandlers = function registerSoloGenreHandlers(io
 
       genreSessions.set(sessionId, {
         clientId,
-        userId,
+        userId, // From verified JWT, not client-provided
         genre,
         startedAt,
         idx: 0,

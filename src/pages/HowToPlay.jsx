@@ -172,12 +172,12 @@ export default function HowToPlay() {
             id="solo-gameplay"
             alt="Solo Mode Gameplay Screen showing flag, timer, score, and input controls"
             markers={[
-              { number: 1, top: '8%', left: '72%' },
-              { number: 2, top: '42%', left: '88%' },
-              { number: 3, top: '81%', left: '72%' },
-              { number: 4, top: '68%', left: '65%' },
-              { number: 5, top: '90%', left: '54%' },
-              { number: 6, top: '13%', left: '67%' }
+              { number: 1, top: '6%', left: '60%' },
+              { number: 2, top: '28%', left: '70%' },
+              { number: 3, top: '82%', left: '66%' },
+              { number: 4, top: '69%', left: '59%' },
+              { number: 5, top: '89%', left: '28%' },
+              { number: 6, top: '11%', left: '37%' }
             ]}
           />
 
@@ -348,7 +348,7 @@ export default function HowToPlay() {
             alt="Duel Mode opponent selection modal showing online players"
             markers={[
               { number: 1, top: '50%', left: '90%' },
-              { number: 2, top: '82%', left: '55%' }
+              { number: 2, top: '78%', left: '20%' }
             ]}
           />
 
@@ -369,7 +369,7 @@ export default function HowToPlay() {
             id="duel-gameplay"
             alt="Duel Mode gameplay showing flag, timer, and scoring"
             markers={[
-              { number: 1, top: '94%', left: '72%' },
+              { number: 1, top: '92%', left: '61%' },
               { number: 2, top: '5%', left: '67%' },
               { number: 3, top: '59%', left: '70%' },
               { number: 4, top: '66%', left: '66%' }
