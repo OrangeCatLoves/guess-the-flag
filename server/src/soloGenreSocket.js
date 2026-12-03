@@ -3,6 +3,7 @@
 const { v4: uuidv4 } = require('uuid');
 const { getGenreFlags, getGenreConfig } = require('./game');
 const db = require('./db');
+const { invalidateAll } = require('./cache');
 
 /**
  * SOLO GENRE MODE CONFIG
@@ -340,6 +341,7 @@ async function endGenreSession(sessionId, io) {
           WHERE id = $2`,
         [sess.score, uid]
       );
+      invalidateAll(); // scores changed: drop cached leaderboards and profiles
     } catch (err) {
       console.error(`Failed to update ${sess.genre} scores for user`, sess.userId, err);
     }

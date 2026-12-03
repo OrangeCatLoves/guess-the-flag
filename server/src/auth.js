@@ -3,6 +3,7 @@ const express = require('express')
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
 const db = require('./db')
+const { invalidateAll } = require('./cache')
 const rateLimit = require('express-rate-limit');
 
 const router = express.Router()
@@ -36,6 +37,7 @@ router.post('/register', async (req, res) => {
       'INSERT INTO users (username, email, password_hash) VALUES ($1, $2, $3)',
       [username, email, hash]
     )
+    invalidateAll() // a new user changes leaderboard totals
     res.status(201).json({ message: 'Account created' })
   } catch (err) {
     // handle unique‐violation from Postgres

@@ -2,6 +2,7 @@
 const { v4: uuidv4 }   = require('uuid')
 const db               = require('./db')
 const { flags }        = require('./game')
+const { invalidateAll } = require('./cache')
 
 // how long each round lasts
 const ROUND_DURATION   = 25 * 1000 // ms per round
@@ -100,6 +101,8 @@ function registerDuelHandlers(io) {
     } catch (err) {
       console.error('[DUEL] game-over error for session', sessionId, err)
     } finally {
+      // victories / games played may have changed: drop cached leaderboards and profiles
+      invalidateAll()
       // cleanup
       const timeoutId = sessionGameOverTimeout.get(sessionId)
       if (timeoutId) clearTimeout(timeoutId)

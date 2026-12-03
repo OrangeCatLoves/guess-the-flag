@@ -49,11 +49,6 @@
     "Turks and Caicos Islands",
     "Turks and Caicos"
   ],
-  "akrotiri-and-dhekelia": [
-    "Akrotiri and Dhekelia",
-    "UK Sovereign Base Areas",
-    "Sovereign Base Areas"
-  ],
   "jersey": [
     "Jersey",
     "Bailiwick of Jersey"
@@ -103,11 +98,6 @@
   "martinique": [
     "Martinique"
   ],
-  "saint-martin": [
-    "Saint Martin",
-    "St Martin",
-    "Saint-Martin"
-  ],
   "saint-barthelemy": [
     "Saint Barthelemy",
     "Saint Barthélemy",
@@ -127,10 +117,6 @@
   "french-guiana": [
     "French Guiana",
     "Guyane"
-  ],
-  "clipperton-island": [
-    "Clipperton Island",
-    "Clipperton"
   ],
   "french-southern-and-antarctic-lands": [
     "French Southern and Antarctic Lands",
@@ -193,24 +179,7 @@
   "christmas-island": [
     "Christmas Island"
   ],
-  "cocos-keeling-islands": [
-    "Cocos Islands",
-    "Cocos (Keeling) Islands",
-    "Keeling Islands"
-  ],
   "norfolk-island": [
     "Norfolk Island"
-  ],
-  "bouvet-island": [
-    "Bouvet Island"
-  ],
-  "svalbard": [
-    "Svalbard",
-    "Svalbard and Jan Mayen"
-  ],
-  "heard-island-and-mcdonald-islands": [
-    "Heard Island and McDonald Islands",
-    "Heard and McDonald Islands",
-    "HIMI"
   ]
 }

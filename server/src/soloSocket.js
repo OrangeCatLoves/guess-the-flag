@@ -2,6 +2,7 @@
 const { v4: uuidv4 } = require('uuid');
 const { flags, flagsByCode } = require('./game');
 const db = require('./db');
+const { invalidateAll } = require('./cache');
 
 /**
  * SOLO MODE CONFIG
@@ -329,6 +330,7 @@ async function endSolo(sessionId, io) {
           WHERE id = $2`,
         [sess.score, uid]
       )
+      invalidateAll() // scores changed: drop cached leaderboards and profiles
     } catch (err) {
       console.error('Failed to update solo scores for user', sess.userId, err)
     }

@@ -4,6 +4,12 @@ const router  = express.Router();
 const db      = require('./db');
 const { flags } = require('./game');
 const { getRandomFlag } = require('./game');
+const { cacheJson } = require('./cache');
+
+// Leaderboards and profiles are read-only, expensive and identical for every visitor, so serve them from memory
+// (see cache.js). Every code path that writes scores or creates users calls invalidateAll(), so they are never stale.
+router.use('/leaderboard', cacheJson());
+router.use('/profile', cacheJson());
 
 router.get('/random-flag', (req, res) => {
   const flag = getRandomFlag();

@@ -26,3 +26,6 @@ dist-ssr
 # AI context files
 CLAUDE*.md
 promptimages/
+
+# Generated launch-video assets
+brag-output/

@@ -12,6 +12,7 @@
 
 const { v4: uuidv4 } = require('uuid')
 const db = require('./db')
+const { invalidateAll } = require('./cache')
 const { flags } = require('./game')
 
 // Scoring based on sections revealed (0-8)
@@ -349,6 +350,7 @@ function registerBlindfoldfHandlers(io) {
              WHERE id = $2`,
             [session.score, uid]
           )
+          invalidateAll() // scores changed: drop cached leaderboards and profiles
           console.log(`[BLINDFOLD] Saved score for user ${uid}`)
         }
       } catch (err) {

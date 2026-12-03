@@ -31,7 +31,7 @@ const MODES = {
     label: 'Solo: Territories',
     endpoint: 'territories',
     color: '#9c27b0',
-    description: '55 territories & dependencies'
+    description: '48 territories & dependencies'
   },
   japan: {
     label: 'Solo: Japan',
@@ -331,7 +331,7 @@ export default function Leaderboard() {
         </div>
 
         {/* Ad Zone */}
-        <AdPlaceholder size="leaderboard" id="leaderboard-ad" />
+        <AdPlaceholder id="leaderboard-ad" variant="content" />
       </main>
       <Footer />
     </div>

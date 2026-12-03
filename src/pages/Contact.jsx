@@ -67,7 +67,7 @@ export default function Contact() {
         </section>
 
         {/* Ad Zone */}
-        <AdPlaceholder size="leaderboard" id="contact-ad" />
+        <AdPlaceholder id="contact-ad" variant="content" />
 
         </div>
       </main>

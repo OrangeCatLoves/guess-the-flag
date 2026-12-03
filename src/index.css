@@ -672,21 +672,51 @@ body {
   margin: 0;
 }
 
-/* Ad Placeholder */
-.ad-placeholder {
-  background: #f5f5f5;
-  border: 2px dashed #ddd;
-  border-radius: 8px;
-  padding: 1rem;
-  text-align: center;
-  color: #999;
-  font-size: 0.85rem;
-  margin: 1.5rem auto;
+/* Ads: manual AdSense units (see components/AdPlaceholder.jsx) */
+.ad-slot {
+  display: block;
+  clear: both;
+  width: 100%;
   max-width: 728px;
+  margin: 2rem auto; /* keeps ads clear of buttons and clickable cards */
+  text-align: center;
 }
 
-.ad-placeholder-label {
-  margin: 0;
+.ad-slot-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #8a8f94;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Reserve room so the page does not jump when the ad arrives */
+.ad-slot ins.adsbygoogle {
+  min-height: 100px;
+}
+
+/* If no ad is served, collapse the whole slot (label included) */
+.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}
+
+/* Local-development placeholder only */
+.ad-slot--dev {
+  box-sizing: border-box;
+  min-height: 100px;
+  padding: 1.25rem 1rem;
+  background: #f5f5f5;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  color: #888;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  .ad-slot {
+    margin: 1.75rem auto;
+  }
 }
 
 /* Page Layout with Header/Footer */

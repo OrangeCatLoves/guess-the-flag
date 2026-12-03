@@ -47,7 +47,7 @@ export default function DuelResults() {
         </div>
 
         {/* Ad Zone */}
-        <AdPlaceholder size="leaderboard" id="duel-results-ad" />
+        <AdPlaceholder id="duel-results-ad" variant="results" />
       </main>
       <Footer />
     </div>

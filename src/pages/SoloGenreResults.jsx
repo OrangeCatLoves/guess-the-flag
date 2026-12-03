@@ -112,7 +112,7 @@ export default function SoloGenreResults() {
         </div>
 
         {/* Ad Zone */}
-        <AdPlaceholder size="leaderboard" id="solo-results-ad" />
+        <AdPlaceholder id="solo-results-ad" variant="results" />
       </main>
       <Footer />
     </div>

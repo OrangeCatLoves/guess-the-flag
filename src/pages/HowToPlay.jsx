@@ -221,7 +221,7 @@ export default function HowToPlay() {
           }}>
             {[
               { name: 'Country Flags', count: 195, desc: 'All sovereign nations recognized by the UN' },
-              { name: 'Territories', count: 55, desc: 'Dependencies, overseas territories, and special regions' },
+              { name: 'Territories', count: 48, desc: 'Dependencies, overseas territories, and special regions' },
               { name: 'Japanese Prefectures', count: 47, desc: 'All prefectures of Japan with unique emblems' },
               { name: 'US State Flags', count: 50, desc: 'Flags of all American states' },
               { name: 'European Regional', count: 86, desc: 'Regional flags from 9 European countries' },
@@ -399,6 +399,9 @@ export default function HowToPlay() {
 
         <SectionDivider />
 
+        {/* Ad: mid-page, between the how-to sections and the scoring section */}
+        <AdPlaceholder id="how-to-play-ad-mid" variant="content" />
+
         {/* Scoring Section */}
         <section id="scoring">
           <h2 style={{ color: '#9c27b0', borderBottom: '2px solid #9c27b0', paddingBottom: '8px' }}>
@@ -529,8 +532,8 @@ export default function HowToPlay() {
 
         <SectionDivider />
 
-        {/* Ad Zone */}
-        <AdPlaceholder size="leaderboard" id="how-to-play-ad" />
+        {/* Ad: end of the guide, before the call to action */}
+        <AdPlaceholder id="how-to-play-ad" variant="content" />
 
         {/* Call to Action */}
         <div style={{ textAlign: 'center', marginTop: '30px' }}>

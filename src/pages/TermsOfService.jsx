@@ -139,7 +139,7 @@ export default function TermsOfService() {
         </section>
 
         {/* Ad Zone */}
-        <AdPlaceholder size="leaderboard" id="terms-ad" />
+        <AdPlaceholder id="terms-ad" variant="content" />
 
         </div>
       </main>

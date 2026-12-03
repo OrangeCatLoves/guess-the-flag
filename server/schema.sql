@@ -1,5 +1,7 @@
 -- GuessTheFlag Database Schema
--- Run this file in your PostgreSQL database to create the required tables
+-- Safe to run on a brand-new database AND on an existing one: every statement is idempotent.
+--   psql "$DATABASE_URL" -f schema.sql
+-- (or let scripts/copy-db.js run it for you when moving to a new database)
 
 -- Users table: stores registered user accounts
 CREATE TABLE IF NOT EXISTS users (
@@ -36,7 +38,49 @@ CREATE TABLE IF NOT EXISTS sessions (
     score FLOAT
 );
 
--- Indexes for better query performance
+-- ============================================================================
+-- Upgrade steps for databases created before the current column names.
+-- These do nothing on a new database.
+-- ============================================================================
+
+-- Rename the old column names, but only where the old name still exists
+DO $$
+DECLARE r RECORD;
+BEGIN
+  FOR r IN SELECT * FROM (VALUES
+      ('duelvictories', 'duel_victories'),
+      ('bestsoloscore', 'best_solo_score'),
+      ('lastbestsoloscore', 'last_best_solo_score'),
+      ('bestblindfoldscore', 'best_blindfold_score'),
+      ('lastbestblindfoldscore', 'last_best_blindfold_score')
+    ) AS t(old_name, new_name)
+  LOOP
+    IF EXISTS (SELECT 1 FROM information_schema.columns
+                WHERE table_schema = current_schema() AND table_name = 'users' AND column_name = r.old_name)
+       AND NOT EXISTS (SELECT 1 FROM information_schema.columns
+                WHERE table_schema = current_schema() AND table_name = 'users' AND column_name = r.new_name) THEN
+      EXECUTE format('ALTER TABLE users RENAME COLUMN %I TO %I', r.old_name, r.new_name);
+    END IF;
+  END LOOP;
+END $$;
+
+-- Columns added after the first release
+ALTER TABLE users ADD COLUMN IF NOT EXISTS duel_games_played INTEGER DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS best_territories_score FLOAT DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS last_best_territories_score FLOAT DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS best_japan_score FLOAT DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS last_best_japan_score FLOAT DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS best_us_states_score FLOAT DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS last_best_us_states_score FLOAT DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS best_european_score FLOAT DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS last_best_european_score FLOAT DEFAULT 0;
+
+-- Drop the old index names (created before the columns were renamed)
+DROP INDEX IF EXISTS idx_users_bestsoloscore;
+DROP INDEX IF EXISTS idx_users_bestblindfoldscore;
+DROP INDEX IF EXISTS idx_users_duelvictories;
+
+-- Indexes for better query performance (created last, after any renames above)
 CREATE INDEX IF NOT EXISTS idx_users_username ON users(username);
 CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
 CREATE INDEX IF NOT EXISTS idx_users_best_solo_score ON users(best_solo_score DESC);
@@ -47,49 +91,6 @@ CREATE INDEX IF NOT EXISTS idx_users_best_us_states_score ON users(best_us_state
 CREATE INDEX IF NOT EXISTS idx_users_best_european_score ON users(best_european_score DESC);
 CREATE INDEX IF NOT EXISTS idx_users_duel_victories ON users(duel_victories DESC);
 
--- ============================================================================
--- MIGRATION SCRIPT: Run this on your existing production database
--- ============================================================================
-
--- Rename existing columns to use underscores
-ALTER TABLE users RENAME COLUMN duelvictories TO duel_victories;
-ALTER TABLE users RENAME COLUMN bestsoloscore TO best_solo_score;
-ALTER TABLE users RENAME COLUMN lastbestsoloscore TO last_best_solo_score;
-ALTER TABLE users RENAME COLUMN bestblindfoldscore TO best_blindfold_score;
-ALTER TABLE users RENAME COLUMN lastbestblindfoldscore TO last_best_blindfold_score;
-
--- Add new territories columns
-ALTER TABLE users ADD COLUMN IF NOT EXISTS best_territories_score FLOAT DEFAULT 0;
-ALTER TABLE users ADD COLUMN IF NOT EXISTS last_best_territories_score FLOAT DEFAULT 0;
-
--- Add new japan columns
-ALTER TABLE users ADD COLUMN IF NOT EXISTS best_japan_score FLOAT DEFAULT 0;
-ALTER TABLE users ADD COLUMN IF NOT EXISTS last_best_japan_score FLOAT DEFAULT 0;
-
--- Add new us-states columns
-ALTER TABLE users ADD COLUMN IF NOT EXISTS best_us_states_score FLOAT DEFAULT 0;
-ALTER TABLE users ADD COLUMN IF NOT EXISTS last_best_us_states_score FLOAT DEFAULT 0;
-
--- Add new european columns
-ALTER TABLE users ADD COLUMN IF NOT EXISTS best_european_score FLOAT DEFAULT 0;
-ALTER TABLE users ADD COLUMN IF NOT EXISTS last_best_european_score FLOAT DEFAULT 0;
-
--- Drop old indexes and create new ones with updated names
-DROP INDEX IF EXISTS idx_users_bestsoloscore;
-DROP INDEX IF EXISTS idx_users_bestblindfoldscore;
-DROP INDEX IF EXISTS idx_users_duelvictories;
-
-CREATE INDEX IF NOT EXISTS idx_users_best_solo_score ON users(best_solo_score DESC);
-CREATE INDEX IF NOT EXISTS idx_users_best_blindfold_score ON users(best_blindfold_score DESC);
-CREATE INDEX IF NOT EXISTS idx_users_best_territories_score ON users(best_territories_score DESC);
-CREATE INDEX IF NOT EXISTS idx_users_best_japan_score ON users(best_japan_score DESC);
-CREATE INDEX IF NOT EXISTS idx_users_best_us_states_score ON users(best_us_states_score DESC);
-CREATE INDEX IF NOT EXISTS idx_users_best_european_score ON users(best_european_score DESC);
-CREATE INDEX IF NOT EXISTS idx_users_duel_victories ON users(duel_victories DESC);
-
--- Add duel_games_played column for win rate calculation in unified leaderboard
-ALTER TABLE users ADD COLUMN IF NOT EXISTS duel_games_played INTEGER DEFAULT 0;
-
--- Set duel_games_played to match current victories for existing players
--- This assumes existing players won all their recorded games (gives them 100% win rate benefit)
+-- One-time backfill for the win-rate column: assume existing players won all their recorded games.
+-- Harmless on later runs, because games_played is incremented together with victories.
 UPDATE users SET duel_games_played = duel_victories WHERE duel_games_played = 0 AND duel_victories > 0;

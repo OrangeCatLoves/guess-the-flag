@@ -243,9 +243,6 @@ export default function Profile() {
             </div>
           </div>
 
-          {/* Ad Zone */}
-          <AdPlaceholder size="leaderboard" id="profile-ad" />
-
           {/* Action Buttons */}
           <div className="profile-actions">
             <button className="btn" onClick={() => navigate('/leaderboard')}>
@@ -257,6 +254,9 @@ export default function Profile() {
               </button>
             )}
           </div>
+
+          {/* Ad: after the action buttons, never between the stats and the buttons */}
+          <AdPlaceholder id="profile-ad" variant="content" />
         </div>
       </main>
       <Footer />

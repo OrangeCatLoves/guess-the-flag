@@ -108,7 +108,7 @@ export default function SoloBlindfoldfResults() {
         </div>
 
         {/* Ad Zone */}
-        <AdPlaceholder size="leaderboard" id="blindfold-results-ad" />
+        <AdPlaceholder id="blindfold-results-ad" variant="results" />
       </main>
       <Footer />
     </div>

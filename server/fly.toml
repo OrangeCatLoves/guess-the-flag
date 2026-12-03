@@ -1,0 +1,41 @@
+# Fly.io settings for the GuessTheFlag backend. Steps and explanations: DEPLOY.md
+#
+# Fly app names are shared by everybody. If "guesstheflag-api" is taken, `fly launch --no-deploy --copy-config`
+# asks for another name and rewrites the next line.
+app = "guesstheflag-api"
+primary_region = "sin"
+
+[build]
+  # uses the Dockerfile in this folder
+
+[env]
+  NODE_ENV = "production"
+  PORT = "8080"
+  # secrets are NOT written here. Set them with:
+  #   fly secrets set DATABASE_URL=... JWT_SECRET=... FRONTEND_URL=https://guesstheflag.net
+  # optional: LEADERBOARD_CACHE_TTL_MS (default 600000 = 10 minutes), DB_POOL_MAX (default 5)
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Live game sessions are kept in this process's memory, so there must be EXACTLY ONE machine, always on.
+  # (Deploy with `fly deploy --ha=false`, otherwise Fly starts two and players are split between them.)
+  auto_stop_machines = "off"
+  auto_start_machines = false
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "connections"
+    soft_limit = 500
+    hard_limit = 800
+
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "30s"
+    method = "GET"
+    path = "/health"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

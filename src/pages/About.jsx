@@ -62,7 +62,7 @@ export default function About() {
                 United Nations, from Afghanistan to Zimbabwe.
               </li>
               <li>
-                <strong>55 Territories & Dependencies:</strong> Overseas territories, autonomous
+                <strong>48 Territories & Dependencies:</strong> Overseas territories, autonomous
                 regions, and special administrative areas including Puerto Rico, Hong Kong,
                 Greenland, and more.
               </li>
@@ -160,6 +160,9 @@ export default function About() {
           </p>
         </section>
 
+        {/* Ad: between the content and the contact section, away from the buttons */}
+        <AdPlaceholder id="about-ad" variant="content" />
+
         {/* Contact Section */}
         <section style={{ marginTop: '30px' }}>
           <h2 style={{ color: '#e91e63', borderBottom: '2px solid #e91e63', paddingBottom: '8px' }}>
@@ -205,9 +208,6 @@ export default function About() {
             </button>
           </div>
         </div>
-
-        {/* Ad Zone */}
-        <AdPlaceholder size="leaderboard" id="about-ad" />
 
         </div>
       </main>

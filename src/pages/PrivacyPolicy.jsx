@@ -143,7 +143,7 @@ export default function PrivacyPolicy() {
         </section>
 
         {/* Ad Zone */}
-        <AdPlaceholder size="leaderboard" id="privacy-ad" />
+        <AdPlaceholder id="privacy-ad" variant="content" />
 
         </div>
       </main>

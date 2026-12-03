@@ -30,7 +30,7 @@ const GAME_MODES = [
     id: 'territories',
     name: 'Territories',
     emoji: '🏝️',
-    count: 55,
+    count: 48,
     description: 'Test your knowledge of territories, dependencies, and special regions.',
     route: '/solo/territories'
   },
@@ -181,9 +181,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Ad Zone 1 */}
-        <AdPlaceholder size="leaderboard" id="home-ad-1" />
-
         {/* Game Modes Section */}
         <section className="home-section">
           <h2 className="home-section-title">Choose Your Challenge</h2>
@@ -205,8 +202,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Ad Zone 2 */}
-        <AdPlaceholder size="leaderboard" id="home-ad-2" />
+        {/* Ad: between the game modes and the stats */}
+        <AdPlaceholder id="home-ad-mid" variant="home" />
 
         {/* Stats Section */}
         <section className="home-section">
@@ -214,7 +211,7 @@ export default function Home() {
           <div className="home-stats-grid">
             <div className="home-stat-card">
               <div className="home-stat-icon">🏳️</div>
-              <p className="home-stat-value">433+</p>
+              <p className="home-stat-value">426</p>
               <p className="home-stat-label">Unique Flags</p>
               <p className="home-stat-sublabel">From 6 categories worldwide</p>
             </div>
@@ -312,6 +309,9 @@ export default function Home() {
             )}
           </div>
         </section>
+
+        {/* Ad: end of the page content, above the footer */}
+        <AdPlaceholder id="home-ad-bottom" variant="home" />
       </main>
 
       <Footer />

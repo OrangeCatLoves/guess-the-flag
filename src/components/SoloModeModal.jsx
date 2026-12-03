@@ -19,7 +19,7 @@ const MODES = [
   {
     id: 'territories',
     name: 'Territories',
-    description: '55 territories and dependencies from around the world.',
+    description: '48 territories and dependencies from around the world.',
     time: '0:30',
     emoji: '🏝️',
     route: '/solo/territories',

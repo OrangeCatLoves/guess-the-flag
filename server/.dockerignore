@@ -1,0 +1,9 @@
+node_modules
+.env
+.env.*
+.vscode
+.git
+*.md
+scripts
+schema.sql
+npm-debug.log*
