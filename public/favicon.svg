@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="a"><rect x="8" y="8" width="22" height="22" rx="4"/></clipPath>
+    <clipPath id="b"><rect x="34" y="8" width="22" height="22" rx="4"/></clipPath>
+    <clipPath id="c"><rect x="8" y="34" width="22" height="22" rx="4"/></clipPath>
+    <clipPath id="d"><rect x="34" y="34" width="22" height="22" rx="4"/></clipPath>
+  </defs>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="13" fill="#ffffff" stroke="#cfd8dc" stroke-width="3"/>
+  <g clip-path="url(#a)"><rect x="8" y="8" width="22" height="22" fill="#ffffff"/><circle cx="19" cy="19" r="6.5" fill="#dc3545"/></g>
+  <rect x="8" y="8" width="22" height="22" rx="4" fill="none" stroke="#cfd8dc" stroke-width="1.5"/>
+  <g clip-path="url(#b)"><rect x="34" y="8" width="22" height="8" fill="#dc3545"/><rect x="34" y="15.5" width="22" height="7.5" fill="#ffffff"/><rect x="34" y="22" width="22" height="8" fill="#0288D1"/></g>
+  <g clip-path="url(#c)"><rect x="8" y="34" width="22" height="22" fill="#0288D1"/><rect x="14" y="34" width="5" height="22" fill="#ffc107"/><rect x="8" y="42.5" width="22" height="5" fill="#ffc107"/></g>
+  <g clip-path="url(#d)"><rect x="34" y="34" width="8" height="22" fill="#7CB342"/><rect x="41.5" y="34" width="7.5" height="22" fill="#ffffff"/><rect x="48" y="34" width="8" height="22" fill="#dc3545"/></g>
+</svg>
