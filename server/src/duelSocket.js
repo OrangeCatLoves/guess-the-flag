@@ -20,6 +20,13 @@ const socketToClient     = new Map() // socketId → clientId
 const socketSession      = new Map() // socketId → sessionId
 const pendingDisconnects = new Map() // clientId → timeoutId
 
+// The round being played right now according to the server's clock (1-5, higher once time is up).
+// A client's round number is only accepted when it matches this.
+function liveRound(sessionId) {
+  const startTs = sessionStartTimes.get(sessionId)
+  return startTs ? Math.floor((Date.now() - startTs) / ROUND_DURATION) + 1 : null
+}
+
 function registerDuelHandlers(io) {
   // helper inside closure so `io` is in scope
   function broadcastOnlineUsers() {
@@ -303,7 +310,12 @@ function registerDuelHandlers(io) {
     })
 
     // 4) handle hint‑requests
-    socket.on('use-hint', ({ sessionId, round }) => {
+    socket.on('use-hint', (payload) => {
+      const { sessionId, round } = payload || {};
+      // Hints only apply to the round being played. Accepting another round number would let a player
+      // reset their hint count, and with it the penalty.
+      if (round !== liveRound(sessionId)) return;
+
       const codes   = sessionFlags.get(sessionId) || [];
       const idx     = round - 1;
       const code    = codes[idx];
@@ -375,9 +387,22 @@ function registerDuelHandlers(io) {
 
 
     // 5) handle guess submissions - SERVER-SIDE SCORING
-    socket.on('submit-guess', ({ sessionId, guess, round }) => {
+    socket.on('submit-guess', (payload) => {
+      const { sessionId, guess, round } = payload || {}
+      if (typeof guess !== 'string') return
+
       const scoresMap = sessionScores.get(sessionId)
       if (!scoresMap) return
+
+      const clientId = socketToClient.get(socket.id)
+      if (!clientId) return
+
+      // Never trust the client's round number: only the live round can score. A later round used to count
+      // as extra time left, worth up to 7,500 points instead of 1,500.
+      if (round !== liveRound(sessionId)) return
+
+      // One score per player per round, so resending a correct answer adds nothing.
+      if (sessionSubs.get(sessionId)?.get(clientId)?.has(round)) return
 
       // determine which flag code
       const codes = sessionFlags.get(sessionId) || []
@@ -408,7 +433,6 @@ function registerDuelHandlers(io) {
       const timeLeft = Math.max(perRound - secIntoRound, 0)
 
       // SERVER-SIDE: Get hints used from server's tracking
-      const clientId = socketToClient.get(socket.id)
       const perHints = sessionHintUsage.get(sessionId)
       let serverHintsUsed = 0
       if (perHints) {
